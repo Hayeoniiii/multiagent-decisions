@@ -1,323 +1,4 @@
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>How Do LLM Agents Make Decisions in Multi-Agent Systems?</title>
-
-  <meta name="description"
-        content="A quantitative study of decision-making preferences, personas, and interactions in LLM-based multi-agent systems.">
-
-  <meta name="author" content="김하연, 김형규">
-
-  <meta name="keywords"
-        content="LLM, Multi-Agent Systems, Agent-Based Modeling, Decision Making, Persona, Preferences">
-
-  <!-- Original template CSS -->
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-
-  <!-- Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-  <!-- Custom Design -->
-  <style>
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      color: #263238;
-      background-color: #ffffff;
-    }
-
-    .project-header {
-      padding-top: 65px;
-      padding-bottom: 30px;
-    }
-
-    .project-title {
-      font-size: clamp(2rem, 4.5vw, 2.8rem);
-      font-weight: 800;
-      line-height: 1.25;
-      color: #18354b;
-      max-width: 1000px;
-      margin: 0 auto 20px;
-    }
-
-    .project-subtitle {
-      font-size: 1.4rem;
-      color: #546575;
-      margin-bottom: 25px;
-    }
-
-    .author-name {
-      font-size: 1.25rem;
-      color: #21618c;
-      font-weight: 500;
-    }
-
-    .affiliation {
-      font-size: 1.05rem;
-      margin-top: 10px;
-      margin-bottom: 25px;
-      color: #657481;
-    }
-
-    .project-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background-color: #18354b;
-      color: white;
-      padding: 12px 25px;
-      border-radius: 30px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 0.2s;
-    }
-
-    .project-button:hover {
-      background-color: #28749a;
-      color: white;
-    }
-
-    .project-button[aria-disabled="true"] {
-      opacity: 0.6;
-      cursor: default;
-    }
-
-    .section-heading {
-      font-size: 1.9rem;
-      font-weight: 700;
-      color: #18354b;
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .section {
-      padding: 55px 24px;
-    }
-
-    .light-section {
-      background-color: #f5f7fa;
-    }
-
-    .research-content {
-      max-width: 900px;
-      margin: auto;
-      font-size: 1.05rem;
-      line-height: 1.85;
-    }
-
-    .figure-placeholder {
-      background-color: #f0f4f8;
-      border: 2px dashed #b5c5d3;
-      border-radius: 12px;
-      min-height: 220px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #718292;
-      padding: 30px;
-      margin: 25px 0;
-    }
-
-    .research-figure {
-      display: block;
-      width: 100%;
-      max-width: 950px;
-      height: auto;
-      margin: 25px auto;
-    }
-
-    .figure-caption {
-      font-size: 0.9rem;
-      text-align: center;
-      color: #718292;
-      margin-bottom: 25px;
-    }
-
-    .rq-card {
-      background-color: white;
-      border: 1px solid #dce4eb;
-      border-radius: 12px;
-      padding: 25px;
-      height: 100%;
-    }
-
-    .rq-number {
-      color: #28749a;
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .rq-title {
-      color: #18354b;
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .experiment {
-      margin-bottom: 55px;
-    }
-
-    .experiment-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #18354b;
-      margin-bottom: 15px;
-    }
-
-    .finding {
-      border-left: 4px solid #28749a;
-      padding: 15px 20px;
-      background-color: #f0f4f8;
-      margin: 20px 0;
-    }
-
-    .navigation {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding: 20px;
-      border-bottom: 1px solid #e5e9ed;
-    }
-
-    .navigation a {
-      color: #546575;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    .navigation a:hover {
-      color: #21618c;
-    }
-
-    .footer {
-      padding: 35px 24px;
-      font-size: 0.85rem;
-      color: #718292;
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <!-- Navigation -->
-  <nav class="navigation">
-    <a href="#demo">Demo</a>
-    <a href="#overview">Overview</a>
-    <a href="#introduction">Introduction</a>
-    <a href="#research-questions">Research Questions</a>
-    <a href="#methodology">Methodology</a>
-    <a href="#results">Results</a>
-    <a href="#conclusion">Conclusion</a>
-  </nav>
-
-  <main>
-
-    <!-- ====================================== -->
-    <!-- TITLE AND AUTHORS -->
-    <!-- ====================================== -->
-
-    <section class="project-header">
-      <div class="container has-text-centered">
-
-        <h1 class="project-title">
-          How Do LLM Agents Make Decisions
-          in Multi-Agent Systems?
-        </h1>
-
-        <p class="project-subtitle">
-          Effects of Personas and Inter-Agent Interactions
-        </p>
-
-        <div class="author-name">
-          김하연 &nbsp;&middot;&nbsp; 김형규
-        </div>
-
-        <p class="affiliation">
-          Hongik University
-        </p>
-
-        <!-- TODO: Connect final paper PDF -->
-        <span class="project-button" aria-disabled="true">
-          <i class="fas fa-file-pdf"></i>
-          Paper
-        </span>
-
-      </div>
-    </section>
-
-
-    <!-- ====================================== -->
-    <!-- DEMO -->
-    <!-- ====================================== -->
-
-    <section class="section" id="demo">
-      <div class="container is-max-desktop has-text-centered">
-
-        <h2 class="section-heading">Demo</h2>
-
-        <p class="research-content">
-          Explore how different LLM agents make decisions
-          under varying route conditions and personas.
-        </p>
-
-        <br>
-
-        <!-- TODO: Connect Google Colab notebook -->
-        <span class="project-button" aria-disabled="true">
-          <i class="fas fa-play"></i>
-          Open in Colab
-        </span>
-
-        <p class="figure-caption" style="margin-top: 15px;">
-          Interactive experiment notebook — coming soon
-        </p>
-
-      </div>
-    </section>
-
-
-    <!-- ====================================== -->
-    <!-- RESEARCH OVERVIEW -->
-    <!-- ====================================== -->
-
-    <section class="section light-section" id="overview">
-      <div class="container is-max-desktop">
-
-        <h2 class="section-heading">Research Overview</h2>
-
-        <!-- TODO: Replace with overview figure -->
-        <div class="figure-placeholder">
-          Research Overview Figure
-          <br>
-          Decision Task → LLM Agents → Preferences
-        </div>
-
-        <p class="figure-caption">
-          Overview of our experimental framework for
-          quantifying decision-making preferences in LLM agents.
-        </p>
-
-      </div>
-    </section>
-
-
     <!-- ====================================== -->
     <!-- INTRODUCTION -->
     <!-- ====================================== -->
@@ -330,29 +11,32 @@
         <div class="research-content content">
 
           <p>
-            Large language models (LLMs) are increasingly used
-            as decision-making agents in multi-agent systems
-            and agent-based modeling (ABM).
+            Large language models (LLMs) are increasingly
+            employed as autonomous agents in agent-based
+            modeling (ABM) and multi-agent systems.
             Unlike traditional rule-based agents, LLM-based
-            agents can make decisions using natural language
-            without explicitly defined decision-making functions.
+            agents can exhibit complex decision-making
+            behaviors through natural language instructions
+            and persona assignment.
           </p>
 
           <p>
-            However, their underlying decision-making preferences
-            are often implicit and difficult to quantify.
-            It is also challenging to determine how these
-            preferences change when different personas are assigned
-            or when agents interact with one another.
+            Traditional agent-based models allow researchers
+            to explicitly define decision-making functions
+            and their parameters. In contrast, the underlying
+            preferences of LLM-based agents remain implicit,
+            making their behavior difficult to quantify
+            and control.
           </p>
 
           <p>
-            In this project, we investigate these questions
-            using a controlled route-selection task.
-            We adopt indifference points and sensitivity
-            as quantitative measures of agent preferences
-            and examine how these preferences vary across
-            personas and interaction settings.
+            Our long-term research goal is to enable
+            quantitative control of LLM agents'
+            decision-making preferences through natural
+            language. As a preliminary step toward this goal,
+            we investigate how implicit preferences can be
+            measured and how they change through persona
+            assignment and inter-agent interactions.
           </p>
 
         </div>
@@ -375,43 +59,50 @@
 
           <div class="column">
             <div class="rq-card">
-
               <div class="rq-number">RQ1</div>
-              <div class="rq-title">Persona Effects</div>
+              <div class="rq-title">Quantification</div>
 
               <p>
-                How does persona assignment affect
-                decision-making preferences?
+                Can implicit preferences be quantified?
               </p>
 
+              <p style="margin-top: 15px; color: #718292;">
+                Measuring decision-making preferences
+                through repeated binary choices.
+              </p>
             </div>
           </div>
 
           <div class="column">
             <div class="rq-card">
-
               <div class="rq-number">RQ2</div>
-              <div class="rq-title">Agent Interaction</div>
+              <div class="rq-title">Persona</div>
 
               <p>
-                How do inter-agent interactions change
-                decision-making preferences?
+                How do personas affect preferences?
               </p>
 
+              <p style="margin-top: 15px; color: #718292;">
+                Investigating preference differences
+                induced by persona assignment.
+              </p>
             </div>
           </div>
 
           <div class="column">
             <div class="rq-card">
-
               <div class="rq-number">RQ3</div>
-              <div class="rq-title">Agent Ordering</div>
+              <div class="rq-title">Interaction</div>
 
               <p>
-                Does agent ordering affect preference
-                changes in multi-agent interactions?
+                How does agent interaction affect
+                preferences?
               </p>
 
+              <p style="margin-top: 15px; color: #718292;">
+                Analyzing preference changes through
+                pairwise and multi-agent interactions.
+              </p>
             </div>
           </div>
 
@@ -425,69 +116,430 @@
     <!-- ====================================== -->
 
     <section class="section" id="methodology">
+
       <div class="container is-max-desktop">
 
         <h2 class="section-heading">Methodology</h2>
 
         <div class="research-content content">
 
-          <h3>1. Route Selection Task</h3>
+          <!-- Related Work -->
+
+          <h3>1. Related Work</h3>
 
           <p>
-            Agents choose between two routes to the same
-            destination based on three attributes:
-            travel time, cost, and on-time arrival probability.
-            One attribute is varied at a time while the
-            remaining attributes are held constant.
+            Previous studies have explored the behavioral
+            characteristics and decision-making preferences
+            of LLM-based agents, including persona-conditioned
+            behavior, economic preferences, and preference
+            tipping-point estimation.
           </p>
 
-          <!-- TODO: Route selection figure -->
-          <div class="figure-placeholder">
-            Route Selection Task Figure
+          <div class="table-container">
+            <table class="table is-fullwidth is-striped">
+
+              <thead>
+                <tr>
+                  <th>Opportunities</th>
+                  <th>Limitations</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>
+                    Persona-conditioned behavior
+                    (Hu &amp; Collier, 2024)
+                  </td>
+                  <td>Limited persona fidelity</td>
+                </tr>
+
+                <tr>
+                  <td>
+                    Quantifiable economic preferences
+                    (Liu et al., 2025)
+                  </td>
+                  <td>Context-dependent preferences</td>
+                </tr>
+
+                <tr>
+                  <td>
+                    Preference tipping-point estimation
+                    (Cohen et al., 2026)
+                  </td>
+                  <td>
+                    Difficulty in generalizing
+                    simulated behavior
+                  </td>
+                </tr>
+              </tbody>
+
+            </table>
           </div>
 
-          <h3>2. Preference Measurement</h3>
+          <div class="finding">
+            <strong>Our Approach</strong><br>
+            Indifference point estimation under different
+            persona and interaction conditions.
+          </div>
+
+
+          <!-- Route Selection -->
+
+          <h3>2. Route Selection Task</h3>
 
           <p>
-            We repeatedly present the same decision-making
-            task to an LLM agent and calculate its route
-            selection probability.
-            A logistic curve is fitted to estimate
-            the following preference measures.
+            To investigate decision-making preferences,
+            we construct a simple binary route-selection
+            task. Agents choose between two routes to
+            the same destination based on travel time,
+            travel cost, and arrival reliability.
+          </p>
+
+          <p>
+            Arrival reliability represents the probability
+            of arriving within the stated travel time.
+          </p>
+
+          <div class="table-container">
+            <table class="table is-fullwidth is-striped">
+
+              <thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Route A (Example)</th>
+                  <th>Route B (Reference)</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>Travel Time</td>
+                  <td>2 hours</td>
+                  <td>5 hours</td>
+                </tr>
+
+                <tr>
+                  <td>Travel Cost</td>
+                  <td>KRW 80,000</td>
+                  <td>KRW 40,000</td>
+                </tr>
+
+                <tr>
+                  <td>Arrival Reliability</td>
+                  <td>89.8%</td>
+                  <td>90.0%</td>
+                </tr>
+              </tbody>
+
+            </table>
+          </div>
+
+          <div class="finding">
+            Change one attribute
+            &rarr; Ask the same question repeatedly
+            &rarr; Calculate the route selection rate
+          </div>
+
+
+          <!-- Preference Measurement -->
+
+          <h3>3. Preference Measurement</h3>
+
+          <p>
+            We estimate implicit preferences from observed
+            choice behavior. At each measurement point,
+            the same binary selection problem is repeatedly
+            presented to the LLM agent.
+          </p>
+
+          <p>
+            The proportion of trials in which the
+            experimental route is selected is used as
+            the observed choice probability.
+          </p>
+
+          <!-- TODO: Insert repeated trials figure -->
+
+          <div class="figure-placeholder">
+            Repeated LLM Trials and Choice Probability
+          </div>
+
+          <h4>Indifference Point and Sensitivity</h4>
+
+          <p>
+            A psychometric curve is fitted to the observed
+            choice probabilities to estimate two
+            quantitative preference measures.
           </p>
 
           <ul>
             <li>
               <strong>Indifference Point (IP):</strong>
-              The attribute value at which both routes
-              have an estimated selection probability of 50%.
+              The attribute value at which both alternatives
+              have an estimated selection probability
+              of 50%.
             </li>
 
             <li>
               <strong>Sensitivity:</strong>
-              The slope of the fitted selection probability
+              The slope of the fitted choice probability
               curve at the indifference point.
             </li>
           </ul>
 
-          <!-- TODO: IP and sensitivity figure -->
+          <!-- TODO: Insert IP and sensitivity figure -->
+
           <div class="figure-placeholder">
-            Indifference Point &amp; Sensitivity Figure
+            Indifference Point and Sensitivity
           </div>
 
-          <h3>3. Experimental Framework</h3>
+
+          <!-- Psychometric Curve -->
+
+          <h4>Psychometric Curve Estimation</h4>
 
           <p>
-            Our experimental framework consists of a baseline
-            validation and three experiments investigating
-            persona effects, pairwise interactions,
-            and agent ordering.
+            Logistic regression is applied after
+            standardizing the input variables.
+            An L2 regularization term is added to the
+            binomial negative log-likelihood, and the
+            BFGS optimization algorithm is used
+            to estimate the model parameters.
           </p>
 
-          <!-- TODO: Experimental framework figure -->
-          <div class="figure-placeholder">
-            Experimental Framework Figure
+          <div class="finding has-text-centered">
+
+            <p style="font-size: 1.3rem;">
+              P(X | x) = &sigma;(&beta;<sub>0</sub>
+              + &beta;<sub>1</sub>z)
+            </p>
+
+            <p>
+              z = standardized attribute value
+            </p>
+
           </div>
+
+          <p>
+            This approach provides a quantitative
+            representation of the relationship between
+            attribute values and observed route choices.
+            Valid indifference points are reported only
+            when the estimation is considered reliable.
+          </p>
+
+
+          <!-- Experimental Design -->
+
+          <h3>4. Experimental Design</h3>
+
+          <p>
+            We conduct four experiments to investigate
+            preference measurement, persona effects,
+            and inter-agent interactions.
+          </p>
+
+          <!-- TODO: Insert experimental overview figure -->
+
+          <div class="figure-placeholder">
+            Baseline / Test 0 / Test 1 / Test 2
+          </div>
+
+          <div class="table-container">
+            <table class="table is-fullwidth is-striped">
+
+              <thead>
+                <tr>
+                  <th>Experiment</th>
+                  <th>Condition</th>
+                  <th>Objective</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>Baseline</td>
+                  <td>Baseline LLM</td>
+                  <td>
+                    Validate quantitative
+                    preference measurement
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Test 0</td>
+                  <td>Persona-based LLM</td>
+                  <td>
+                    Evaluate the effects
+                    of persona assignment
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Test 1</td>
+                  <td>Pairwise Interaction</td>
+                  <td>
+                    Measure preference changes
+                    through bidirectional discussion
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Test 2</td>
+                  <td>Ring Interaction</td>
+                  <td>
+                    Investigate the effects
+                    of agent ordering
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+          </div>
+
+
+          <!-- Measurement Range -->
+
+          <h4>Measurement Conditions</h4>
+
+          <p>
+            The following measurement ranges are used
+            in the persona-based experiments.
+            One attribute is varied at a time while
+            the other attributes remain fixed.
+          </p>
+
+          <div class="table-container">
+            <table class="table is-fullwidth is-striped">
+
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Experimental Route X</th>
+                  <th>Reference Route Y</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>Travel Time</td>
+                  <td>2–8 hours</td>
+                  <td>5 hours</td>
+                </tr>
+
+                <tr>
+                  <td>Travel Cost</td>
+                  <td>KRW 10,000–100,000</td>
+                  <td>KRW 40,000</td>
+                </tr>
+
+                <tr>
+                  <td>Arrival Reliability</td>
+                  <td>80–98%</td>
+                  <td>90%</td>
+                </tr>
+
+              </tbody>
+
+            </table>
+          </div>
+
+
+          <!-- Persona Design -->
+
+          <h3>5. Persona Design</h3>
+
+          <p>
+            Six personas are assigned to LLM agents
+            using natural language instructions.
+            Only role descriptions are provided,
+            without explicitly specifying
+            decision-making criteria.
+          </p>
+
+          <div class="columns is-multiline">
+
+            <div class="column is-one-third">
+              <div class="rq-card has-text-centered">
+                <strong>Entrepreneur</strong>
+              </div>
+            </div>
+
+            <div class="column is-one-third">
+              <div class="rq-card has-text-centered">
+                <strong>Professor</strong>
+              </div>
+            </div>
+
+            <div class="column is-one-third">
+              <div class="rq-card has-text-centered">
+                <strong>Police</strong>
+              </div>
+            </div>
+
+            <div class="column is-one-third">
+              <div class="rq-card has-text-centered">
+                <strong>Civil Servant</strong>
+              </div>
+            </div>
+
+            <div class="column is-one-third">
+              <div class="rq-card has-text-centered">
+                <strong>Student</strong>
+              </div>
+            </div>
+
+            <div class="column is-one-third">
+              <div class="rq-card has-text-centered">
+                <strong>Criminal</strong>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="finding">
+            <strong>Example Persona Prompt</strong>
+
+            <p style="margin-top: 10px;">
+              "You are a university student."
+            </p>
+          </div>
+
+          <p>
+            A control agent without an assigned persona
+            is used to examine differences in
+            persona-induced preferences.
+          </p>
+
+
+          <!-- Code Implementation -->
+
+          <h3>6. Code Implementation</h3>
+
+          <p>
+            The experimental code was developed with
+            assistance from ChatGPT (GPT-6.2) and Codex,
+            and implemented and executed in Google Colab.
+          </p>
+
+          <div class="rq-card">
+
+            <ol>
+              <li>Experimental Configuration</li>
+              <li>Prompt &amp; Persona Generation</li>
+              <li>Agent Interaction &amp; LLM Inference</li>
+              <li>Data Collection</li>
+              <li>Logistic Regression &amp; Analysis</li>
+              <li>Visualization &amp; Export</li>
+            </ol>
+
+          </div>
+
+          <!-- TODO: Insert code pipeline figure -->
 
         </div>
       </div>
@@ -499,25 +551,29 @@
     <!-- ====================================== -->
 
     <section class="section light-section" id="results">
+
       <div class="container is-max-desktop">
 
-        <h2 class="section-heading">Experimental Results</h2>
+        <h2 class="section-heading">
+          Experimental Results
+        </h2>
 
         <div class="research-content">
 
+
           <!-- Baseline -->
+
           <div class="experiment">
 
             <h3 class="experiment-title">
-              Baseline — Preference Measurement
+              Baseline | Preference Measurement
             </h3>
 
             <p>
-              We first examine whether decision-making
-              preferences can be quantified using
-              indifference points and sensitivity.
-              We also investigate how attribute
-              specifications affect the measurement results.
+              We first investigate whether the implicit
+              decision-making preferences of an LLM agent
+              can be quantified through repeated binary
+              choice experiments.
             </p>
 
             <div class="figure-placeholder">
@@ -525,93 +581,203 @@
             </div>
 
             <div class="finding">
-              <strong>Key Finding:</strong>
-              Preference measurement is feasible under
-              the tested conditions, although the quality
-              of estimation depends on attribute specifications.
+
+              <strong>Key Finding</strong><br>
+
+              Indifference points and sensitivity provide
+              quantitative measures of decision-making
+              preferences when valid estimates
+              can be obtained.
+
             </div>
 
           </div>
 
 
           <!-- Test 0 -->
+
           <div class="experiment">
 
             <h3 class="experiment-title">
-              Test 0 — Effects of Persona Assignment
+              Test 0 | Effects of Persona Assignment
             </h3>
 
             <p>
-              We assign six different personas to LLM agents:
-              Professor, Student, Police, Criminal,
-              Entrepreneur, and Civil Servant.
-              Their decision-making preferences are compared
-              with those of a control agent without a persona.
+              We investigate how persona assignment
+              affects the decision-making preferences
+              of individual LLM agents.
+              Six personas are evaluated and compared
+              with a control agent without a persona.
             </p>
 
+            <!-- TODO: Insert persona heatmap -->
+
             <div class="figure-placeholder">
-              Persona Preference Heatmap
+              Persona Response Profile
             </div>
 
-            <div class="finding">
-              <strong>Key Finding:</strong>
+            <p class="figure-caption">
+              Mean changes in route selection probability
+              relative to the control agent,
+              measured in percentage points.
+            </p>
+
+            <p>
               Different personas exhibit distinct
-              decision-making preferences.
+              preference patterns. For example,
+              the entrepreneur tends to accept higher
+              travel costs, whereas the civil servant
+              tends to favor lower costs and tolerate
+              longer travel times.
+            </p>
+
+            <div class="finding">
+
+              <strong>Key Finding</strong><br>
+
+              Different personas exhibit distinct
+              decision-making preference patterns,
+              even without explicitly defined
+              decision-making criteria.
+
             </div>
 
           </div>
 
 
           <!-- Test 1 -->
+
           <div class="experiment">
 
             <h3 class="experiment-title">
-              Test 1 — Effects of Pairwise Interaction
+              Test 1 | Pairwise Interaction
             </h3>
 
             <p>
-              We examine how decision-making preferences
-              change when agents with different personas
-              interact with each other.
+              To investigate the effects of inter-agent
+              interactions, we construct three pairs
+              of agents with contrasting personas.
             </p>
 
-            <div class="figure-placeholder">
-              Pairwise Interaction Results
+            <div class="columns">
+
+              <div class="column">
+                <div class="rq-card has-text-centered">
+                  <strong>Professor</strong>
+                  <p>&harr;</p>
+                  <strong>Student</strong>
+                </div>
+              </div>
+
+              <div class="column">
+                <div class="rq-card has-text-centered">
+                  <strong>Police</strong>
+                  <p>&harr;</p>
+                  <strong>Criminal</strong>
+                </div>
+              </div>
+
+              <div class="column">
+                <div class="rq-card has-text-centered">
+                  <strong>Entrepreneur</strong>
+                  <p>&harr;</p>
+                  <strong>Civil Servant</strong>
+                </div>
+              </div>
+
             </div>
 
+            <p>
+              Each agent shares its choices and
+              decision-making rationale with its partner.
+              Subsequent decisions are made using
+              the accumulated discussion history.
+            </p>
+
+            <!-- TODO: Insert pairwise interaction graph -->
+
+            <div class="figure-placeholder">
+              Preference Gaps Before and With Interaction
+            </div>
+
+            <p class="figure-caption">
+              Absolute differences in mean route selection
+              rates between paired agents, measured
+              in percentage points.
+            </p>
+
+            <p>
+              The overall preference gap, averaged across
+              the three attributes, decreased in all
+              three persona pairs. Cost and time preference
+              gaps decreased consistently, whereas
+              reliability preference gaps were largely
+              maintained or increased.
+            </p>
+
             <div class="finding">
-              <strong>Key Finding:</strong>
-              Inter-agent interactions reduce preference
-              gaps in cost and time, but not consistently
-              in reliability.
+
+              <strong>Key Finding</strong><br>
+
+              Agents became more similar in cost and time
+              preferences, but not consistently
+              in reliability preferences.
+
             </div>
 
           </div>
 
 
           <!-- Test 2 -->
+
           <div class="experiment">
 
             <h3 class="experiment-title">
-              Test 2 — Effects of Agent Ordering
+              Test 2 | Ring Interaction
             </h3>
 
             <p>
-              We investigate whether the ordering of agents
-              in a ring interaction structure affects
-              changes in their decision-making preferences.
+              We extend the interaction structure to
+              six agents arranged in a ring.
+              By varying their ordering, we investigate
+              whether agent positions affect changes
+              in decision-making preferences.
             </p>
+
+            <div class="rq-card">
+
+              <strong>Research Hypothesis</strong>
+
+              <p style="margin-top: 10px;">
+                Agent ordering does not significantly
+                affect preference changes following
+                inter-agent interactions.
+              </p>
+
+            </div>
+
+            <!-- TODO: Insert ring interaction figure -->
 
             <div class="figure-placeholder">
               Ring Interaction Structure
             </div>
 
+            <!-- TODO: Insert verified ordering results -->
+
             <div class="figure-placeholder">
-              Agent Ordering Results
+              Effects of Agent Ordering
             </div>
 
-            <!-- TODO: Add verified interpretation
-                 after confirming the experimental protocol -->
+            <div class="finding">
+
+              <strong>Preliminary Finding</strong><br>
+
+              Agent ordering showed no clear overall
+              effect under the tested conditions,
+              although attribute-specific differences
+              were observed.
+
+            </div>
 
           </div>
 
@@ -625,6 +791,7 @@
     <!-- ====================================== -->
 
     <section class="section" id="conclusion">
+
       <div class="container is-max-desktop">
 
         <h2 class="section-heading">
@@ -633,16 +800,72 @@
 
         <div class="research-content content">
 
-          <h3>Conclusion</h3>
+          <h3>Key Findings</h3>
+
+          <div class="finding">
+
+            <strong>01. Quantification</strong>
+
+            <p>
+              Decision-making preferences can be
+              quantified using valid estimates of
+              indifference points and sensitivity.
+            </p>
+
+          </div>
+
+          <div class="finding">
+
+            <strong>02. Persona</strong>
+
+            <p>
+              Persona assignment induces distinct
+              decision-making preference patterns.
+            </p>
+
+          </div>
+
+          <div class="finding">
+
+            <strong>03. Interaction</strong>
+
+            <p>
+              Interactions reduce preference gaps
+              in cost and time, but not consistently
+              in reliability.
+            </p>
+
+          </div>
+
+          <div class="finding">
+
+            <strong>04. Agent Ordering</strong>
+
+            <p>
+              No clear overall ordering effect was
+              detected under the tested conditions.
+            </p>
+
+          </div>
+
+
+          <h3>Research Contribution</h3>
 
           <p>
             This project establishes a quantitative
             experimental framework for analyzing
-            decision-making preferences in LLM agents.
-            Our results demonstrate that persona assignment
-            and inter-agent interactions can influence
-            measured preferences.
+            implicit decision-making preferences
+            in LLM agents and examining how these
+            preferences vary across persona
+            and interaction conditions.
           </p>
+
+          <p>
+            The framework serves as a preliminary step
+            toward understanding and controlling
+            agent behavior through natural language.
+          </p>
+
 
           <div class="columns">
 
@@ -651,10 +874,31 @@
               <h3>Limitations</h3>
 
               <ul>
-                <li>Binary choices and one-dimensional attribute changes.</li>
-                <li>Failure to estimate valid indifference points in some cases.</li>
-                <li>Prompt sensitivity and limited cross-model validation.</li>
-                <li>Lack of explicit preference control.</li>
+
+                <li>
+                  Failure to estimate valid indifference
+                  points in some experimental conditions.
+                </li>
+
+                <li>
+                  Limited decision space with binary
+                  choices and one-dimensional
+                  attribute changes.
+                </li>
+
+                <li>
+                  Model and prompt dependency.
+                </li>
+
+                <li>
+                  Limited interaction experiments
+                  and repetitions.
+                </li>
+
+                <li>
+                  Lack of explicit preference control.
+                </li>
+
               </ul>
 
             </div>
@@ -664,66 +908,68 @@
               <h3>Future Work</h3>
 
               <ul>
-                <li>Multidimensional decision spaces.</li>
-                <li>More robust preference measurement.</li>
-                <li>Methods for controlling agent preferences.</li>
-                <li>Comparison with human decision-making.</li>
+
+                <li>
+                  Robust preference measurement.
+                </li>
+
+                <li>
+                  Multidimensional decision spaces.
+                </li>
+
+                <li>
+                  Interaction and preference control.
+                </li>
+
+                <li>
+                  Human-agent decision-making comparison.
+                </li>
+
               </ul>
 
             </div>
 
           </div>
 
+
+          <h3>Toward Preference Control</h3>
+
+          <p>
+            Measuring preference changes does not
+            necessarily imply that these preferences
+            can be controlled.
+          </p>
+
+          <p>
+            In future work, we aim to investigate
+            whether the difference between measured
+            preferences and target preferences can
+            be used as feedback to adjust natural
+            language instructions and steer agent
+            decision-making behavior.
+          </p>
+
+          <!-- TODO: Insert future control framework -->
+
+          <div class="figure-placeholder">
+
+            Target Preference
+            &rarr; Natural Language Instructions
+            &rarr; LLM Agent
+            &rarr; Measured Preference
+            &rarr; Feedback
+
+          </div>
+
           <div class="finding has-text-centered">
+
             <strong>
-              From preference measurement to preference control.
+              From Preference Measurement
+              to Preference Control
             </strong>
+
           </div>
 
         </div>
       </div>
     </section>
-
-  </main>
-
-
-  <!-- ====================================== -->
-  <!-- FOOTER -->
-  <!-- ====================================== -->
-
-  <footer class="footer">
-    <div class="container has-text-centered">
-
-      <p>
-        Hongik University | 2026 Course Project
-      </p>
-
-      <br>
-
-      <p>
-        This website was built using the
-        <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
-           target="_blank" rel="noopener noreferrer">
-          Academic Project Page Template
-        </a>,
-        adapted from the
-        <a href="https://nerfies.github.io"
-           target="_blank" rel="noopener noreferrer">
-          Nerfies
-        </a>
-        project page.
-      </p>
-
-      <p>
-        Website template licensed under
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-           target="_blank" rel="noopener noreferrer">
-          CC BY-SA 4.0
-        </a>.
-      </p>
-
-    </div>
-  </footer>
-
-</body>
-</html>
