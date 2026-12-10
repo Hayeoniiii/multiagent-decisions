@@ -27,11 +27,28 @@
       font-family: 'Inter', sans-serif;
       color: #263238;
       background-color: #ffffff;
+      margin: 0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .container.is-max-desktop {
+      max-width: 960px;
+    }
+
+    .has-text-centered {
+      text-align: center;
     }
 
     .project-header {
-      padding-top: 65px;
-      padding-bottom: 30px;
+      padding: 65px 24px 30px;
     }
 
     .project-title {
@@ -107,6 +124,29 @@
       line-height: 1.85;
     }
 
+    .research-content h3 {
+      margin: 32px 0 14px;
+      font-size: 1.4rem;
+      color: #18354b;
+      font-weight: 700;
+    }
+
+    .research-content h4 {
+      margin: 24px 0 12px;
+      font-size: 1.15rem;
+      color: #18354b;
+      font-weight: 600;
+    }
+
+    .research-content p {
+      margin-bottom: 1em;
+    }
+
+    .research-content ul,
+    .research-content ol {
+      padding-left: 1.5em;
+    }
+
     .figure-placeholder {
       background-color: #f0f4f8;
       border: 2px dashed #b5c5d3;
@@ -126,6 +166,7 @@
       width: 100%;
       max-width: 950px;
       height: auto;
+      object-fit: contain;
       margin: 25px auto;
     }
 
@@ -189,10 +230,51 @@
       color: #546575;
       font-size: 0.9rem;
       font-weight: 500;
+      text-decoration: none;
     }
 
     .navigation a:hover {
       color: #21618c;
+    }
+
+    .columns {
+      display: flex;
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .columns.is-multiline {
+      flex-wrap: wrap;
+    }
+
+    .columns > .column {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 0;
+    }
+
+    .columns > .column.is-one-third {
+      flex: 0 0 calc((100% - 32px) / 3);
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th,
+    .table td {
+      padding: 12px;
+      border-bottom: 1px solid #dce4eb;
+      text-align: left;
+    }
+
+    .table.is-striped tbody tr:nth-child(even) {
+      background-color: #f5f7fa;
     }
 
     .footer {
@@ -201,13 +283,48 @@
       color: #718292;
     }
 
+    @media (max-width: 768px) {
+
+      .columns {
+        display: block;
+      }
+
+      .columns > .column {
+        margin-bottom: 12px;
+      }
+
+      .section {
+        padding: 36px 16px;
+      }
+
+      .project-header {
+        padding: 40px 16px 20px;
+      }
+
+      .navigation {
+        gap: 12px;
+      }
+
+      .project-subtitle {
+        font-size: 1.1rem;
+      }
+
+      .section-heading {
+        font-size: 1.6rem;
+      }
+
+    }
+
   </style>
 
 </head>
 
 <body>
 
+  <!-- NAVIGATION -->
+
   <nav class="navigation">
+
     <a href="#demo">Demo</a>
     <a href="#overview">Overview</a>
     <a href="#introduction">Introduction</a>
@@ -215,13 +332,17 @@
     <a href="#methodology">Methodology</a>
     <a href="#results">Results</a>
     <a href="#conclusion">Conclusion</a>
+
   </nav>
 
   <main>
 
+    <!-- ====================================== -->
     <!-- TITLE AND AUTHORS -->
+    <!-- ====================================== -->
 
     <section class="project-header">
+
       <div class="container has-text-centered">
 
         <h1 class="project-title">
@@ -241,17 +362,24 @@
           Hongik University
         </p>
 
+        <!-- TODO: Connect final paper PDF -->
+
         <span class="project-button" aria-disabled="true">
           <i class="fas fa-file-pdf"></i>
           Paper
         </span>
 
       </div>
+
     </section>
 
+
+    <!-- ====================================== -->
     <!-- DEMO -->
+    <!-- ====================================== -->
 
     <section class="section" id="demo">
+
       <div class="container is-max-desktop has-text-centered">
 
         <h2 class="section-heading">Demo</h2>
@@ -263,6 +391,8 @@
 
         <br>
 
+        <!-- TODO: Connect Google Colab notebook -->
+
         <span class="project-button" aria-disabled="true">
           <i class="fas fa-play"></i>
           Open in Colab
@@ -273,19 +403,32 @@
         </p>
 
       </div>
+
     </section>
 
+
+    <!-- ====================================== -->
     <!-- RESEARCH OVERVIEW -->
+    <!-- ====================================== -->
 
     <section class="section light-section" id="overview">
+
       <div class="container is-max-desktop">
 
-        <h2 class="section-heading">Research Overview</h2>
+        <h2 class="section-heading">
+          Research Overview
+        </h2>
+
+        <!-- TODO: Insert research overview figure -->
 
         <div class="figure-placeholder">
+
           Research Overview Figure
+
           <br>
-          Decision Task → LLM Agents → Preferences
+
+          Decision Task &rarr; LLM Agents &rarr; Preferences
+
         </div>
 
         <p class="figure-caption">
@@ -294,15 +437,16 @@
         </p>
 
       </div>
+
     </section>
 
 
-      
     <!-- ====================================== -->
     <!-- INTRODUCTION -->
     <!-- ====================================== -->
 
     <section class="section" id="introduction">
+
       <div class="container is-max-desktop">
 
         <h2 class="section-heading">Introduction</h2>
@@ -339,7 +483,9 @@
           </p>
 
         </div>
+
       </div>
+
     </section>
 
 
@@ -352,13 +498,18 @@
 
       <div class="container is-max-desktop">
 
-        <h2 class="section-heading">Research Questions</h2>
+        <h2 class="section-heading">
+          Research Questions
+        </h2>
 
         <div class="columns">
 
           <div class="column">
+
             <div class="rq-card">
+
               <div class="rq-number">RQ1</div>
+
               <div class="rq-title">Quantification</div>
 
               <p>
@@ -369,12 +520,17 @@
                 Measuring decision-making preferences
                 through repeated binary choices.
               </p>
+
             </div>
+
           </div>
 
           <div class="column">
+
             <div class="rq-card">
+
               <div class="rq-number">RQ2</div>
+
               <div class="rq-title">Persona</div>
 
               <p>
@@ -385,12 +541,17 @@
                 Investigating preference differences
                 induced by persona assignment.
               </p>
+
             </div>
+
           </div>
 
           <div class="column">
+
             <div class="rq-card">
+
               <div class="rq-number">RQ3</div>
+
               <div class="rq-title">Interaction</div>
 
               <p>
@@ -402,11 +563,15 @@
                 Analyzing preference changes through
                 pairwise and multi-agent interactions.
               </p>
+
             </div>
+
           </div>
 
         </div>
+
       </div>
+
     </section>
 
 
@@ -422,7 +587,8 @@
 
         <div class="research-content content">
 
-          <!-- Related Work -->
+
+          <!-- RELATED WORK -->
 
           <h3>1. Related Work</h3>
 
@@ -435,22 +601,29 @@
           </p>
 
           <div class="table-container">
+
             <table class="table is-fullwidth is-striped">
 
               <thead>
+
                 <tr>
                   <th>Opportunities</th>
                   <th>Limitations</th>
                 </tr>
+
               </thead>
 
               <tbody>
+
                 <tr>
                   <td>
                     Persona-conditioned behavior
                     (Hu &amp; Collier, 2024)
                   </td>
-                  <td>Limited persona fidelity</td>
+
+                  <td>
+                    Limited persona fidelity
+                  </td>
                 </tr>
 
                 <tr>
@@ -458,7 +631,10 @@
                     Quantifiable economic preferences
                     (Liu et al., 2025)
                   </td>
-                  <td>Context-dependent preferences</td>
+
+                  <td>
+                    Context-dependent preferences
+                  </td>
                 </tr>
 
                 <tr>
@@ -466,24 +642,32 @@
                     Preference tipping-point estimation
                     (Cohen et al., 2026)
                   </td>
+
                   <td>
                     Difficulty in generalizing
                     simulated behavior
                   </td>
                 </tr>
+
               </tbody>
 
             </table>
+
           </div>
 
           <div class="finding">
-            <strong>Our Approach</strong><br>
+
+            <strong>Our Approach</strong>
+
+            <br>
+
             Indifference point estimation under different
             persona and interaction conditions.
+
           </div>
 
 
-          <!-- Route Selection -->
+          <!-- ROUTE SELECTION TASK -->
 
           <h3>2. Route Selection Task</h3>
 
@@ -501,17 +685,21 @@
           </p>
 
           <div class="table-container">
+
             <table class="table is-fullwidth is-striped">
 
               <thead>
+
                 <tr>
                   <th>Attribute</th>
                   <th>Route A (Example)</th>
                   <th>Route B (Reference)</th>
                 </tr>
+
               </thead>
 
               <tbody>
+
                 <tr>
                   <td>Travel Time</td>
                   <td>2 hours</td>
@@ -529,19 +717,23 @@
                   <td>89.8%</td>
                   <td>90.0%</td>
                 </tr>
+
               </tbody>
 
             </table>
+
           </div>
 
           <div class="finding">
+
             Change one attribute
             &rarr; Ask the same question repeatedly
             &rarr; Calculate the route selection rate
+
           </div>
 
 
-          <!-- Preference Measurement -->
+          <!-- PREFERENCE MEASUREMENT -->
 
           <h3>3. Preference Measurement</h3>
 
@@ -573,18 +765,26 @@
           </p>
 
           <ul>
+
             <li>
+
               <strong>Indifference Point (IP):</strong>
+
               The attribute value at which both alternatives
               have an estimated selection probability
               of 50%.
+
             </li>
 
             <li>
+
               <strong>Sensitivity:</strong>
+
               The slope of the fitted choice probability
               curve at the indifference point.
+
             </li>
+
           </ul>
 
           <!-- TODO: Insert IP and sensitivity figure -->
@@ -594,7 +794,7 @@
           </div>
 
 
-          <!-- Psychometric Curve -->
+          <!-- PSYCHOMETRIC CURVE -->
 
           <h4>Psychometric Curve Estimation</h4>
 
@@ -610,8 +810,10 @@
           <div class="finding has-text-centered">
 
             <p style="font-size: 1.3rem;">
+
               P(X | x) = &sigma;(&beta;<sub>0</sub>
               + &beta;<sub>1</sub>z)
+
             </p>
 
             <p>
@@ -629,7 +831,7 @@
           </p>
 
 
-          <!-- Experimental Design -->
+          <!-- EXPERIMENTAL DESIGN -->
 
           <h3>4. Experimental Design</h3>
 
@@ -646,61 +848,81 @@
           </div>
 
           <div class="table-container">
+
             <table class="table is-fullwidth is-striped">
 
               <thead>
+
                 <tr>
                   <th>Experiment</th>
                   <th>Condition</th>
                   <th>Objective</th>
                 </tr>
+
               </thead>
 
               <tbody>
 
                 <tr>
+
                   <td>Baseline</td>
+
                   <td>Baseline LLM</td>
+
                   <td>
                     Validate quantitative
                     preference measurement
                   </td>
+
                 </tr>
 
                 <tr>
+
                   <td>Test 0</td>
+
                   <td>Persona-based LLM</td>
+
                   <td>
                     Evaluate the effects
                     of persona assignment
                   </td>
+
                 </tr>
 
                 <tr>
+
                   <td>Test 1</td>
+
                   <td>Pairwise Interaction</td>
+
                   <td>
                     Measure preference changes
                     through bidirectional discussion
                   </td>
+
                 </tr>
 
                 <tr>
+
                   <td>Test 2</td>
+
                   <td>Ring Interaction</td>
+
                   <td>
                     Investigate the effects
                     of agent ordering
                   </td>
+
                 </tr>
 
               </tbody>
 
             </table>
+
           </div>
 
 
-          <!-- Measurement Range -->
+          <!-- MEASUREMENT CONDITIONS -->
 
           <h4>Measurement Conditions</h4>
 
@@ -712,14 +934,17 @@
           </p>
 
           <div class="table-container">
+
             <table class="table is-fullwidth is-striped">
 
               <thead>
+
                 <tr>
                   <th>Variable</th>
                   <th>Experimental Route X</th>
                   <th>Reference Route Y</th>
                 </tr>
+
               </thead>
 
               <tbody>
@@ -745,10 +970,11 @@
               </tbody>
 
             </table>
+
           </div>
 
 
-          <!-- Persona Design -->
+          <!-- PERSONA DESIGN -->
 
           <h3>5. Persona Design</h3>
 
@@ -763,49 +989,63 @@
           <div class="columns is-multiline">
 
             <div class="column is-one-third">
+
               <div class="rq-card has-text-centered">
                 <strong>Entrepreneur</strong>
               </div>
+
             </div>
 
             <div class="column is-one-third">
+
               <div class="rq-card has-text-centered">
                 <strong>Professor</strong>
               </div>
+
             </div>
 
             <div class="column is-one-third">
+
               <div class="rq-card has-text-centered">
                 <strong>Police</strong>
               </div>
+
             </div>
 
             <div class="column is-one-third">
+
               <div class="rq-card has-text-centered">
                 <strong>Civil Servant</strong>
               </div>
+
             </div>
 
             <div class="column is-one-third">
+
               <div class="rq-card has-text-centered">
                 <strong>Student</strong>
               </div>
+
             </div>
 
             <div class="column is-one-third">
+
               <div class="rq-card has-text-centered">
                 <strong>Criminal</strong>
               </div>
+
             </div>
 
           </div>
 
           <div class="finding">
+
             <strong>Example Persona Prompt</strong>
 
             <p style="margin-top: 10px;">
               "You are a university student."
             </p>
+
           </div>
 
           <p>
@@ -815,7 +1055,7 @@
           </p>
 
 
-          <!-- Code Implementation -->
+          <!-- CODE IMPLEMENTATION -->
 
           <h3>6. Code Implementation</h3>
 
@@ -828,12 +1068,19 @@
           <div class="rq-card">
 
             <ol>
+
               <li>Experimental Configuration</li>
+
               <li>Prompt &amp; Persona Generation</li>
+
               <li>Agent Interaction &amp; LLM Inference</li>
+
               <li>Data Collection</li>
+
               <li>Logistic Regression &amp; Analysis</li>
+
               <li>Visualization &amp; Export</li>
+
             </ol>
 
           </div>
@@ -841,7 +1088,9 @@
           <!-- TODO: Insert code pipeline figure -->
 
         </div>
+
       </div>
+
     </section>
 
 
@@ -860,7 +1109,7 @@
         <div class="research-content">
 
 
-          <!-- Baseline -->
+          <!-- BASELINE -->
 
           <div class="experiment">
 
@@ -875,13 +1124,17 @@
               choice experiments.
             </p>
 
+            <!-- TODO: Insert baseline results -->
+
             <div class="figure-placeholder">
               Baseline Preference Curves
             </div>
 
             <div class="finding">
 
-              <strong>Key Finding</strong><br>
+              <strong>Key Finding</strong>
+
+              <br>
 
               Indifference points and sensitivity provide
               quantitative measures of decision-making
@@ -893,7 +1146,7 @@
           </div>
 
 
-          <!-- Test 0 -->
+          <!-- TEST 0 -->
 
           <div class="experiment">
 
@@ -909,7 +1162,7 @@
               with a control agent without a persona.
             </p>
 
-            <!-- TODO: Insert persona heatmap -->
+            <!-- PERSONA HEATMAP IMAGE -->
 
             <img
               src="static/images/persona_heatmap.png"
@@ -918,9 +1171,11 @@
               alt="Persona Response Profile">
 
             <p class="figure-caption">
+
               Mean changes in route selection probability
               relative to the control agent,
               measured in percentage points.
+
             </p>
 
             <p>
@@ -934,7 +1189,9 @@
 
             <div class="finding">
 
-              <strong>Key Finding</strong><br>
+              <strong>Key Finding</strong>
+
+              <br>
 
               Different personas exhibit distinct
               decision-making preference patterns,
@@ -946,7 +1203,7 @@
           </div>
 
 
-          <!-- Test 1 -->
+          <!-- TEST 1 -->
 
           <div class="experiment">
 
@@ -963,27 +1220,45 @@
             <div class="columns">
 
               <div class="column">
+
                 <div class="rq-card has-text-centered">
+
                   <strong>Professor</strong>
+
                   <p>&harr;</p>
+
                   <strong>Student</strong>
+
                 </div>
+
               </div>
 
               <div class="column">
+
                 <div class="rq-card has-text-centered">
+
                   <strong>Police</strong>
+
                   <p>&harr;</p>
+
                   <strong>Criminal</strong>
+
                 </div>
+
               </div>
 
               <div class="column">
+
                 <div class="rq-card has-text-centered">
+
                   <strong>Entrepreneur</strong>
+
                   <p>&harr;</p>
+
                   <strong>Civil Servant</strong>
+
                 </div>
+
               </div>
 
             </div>
@@ -995,7 +1270,7 @@
               the accumulated discussion history.
             </p>
 
-            <!-- TODO: Insert pairwise interaction graph -->
+            <!-- PAIRWISE RESULTS IMAGE -->
 
             <img
               src="static/images/pairwise_results.png"
@@ -1004,9 +1279,11 @@
               alt="Preference Gaps Before and With Interaction">
 
             <p class="figure-caption">
+
               Absolute differences in mean route selection
               rates between paired agents, measured
               in percentage points.
+
             </p>
 
             <p>
@@ -1020,7 +1297,9 @@
 
             <div class="finding">
 
-              <strong>Key Finding</strong><br>
+              <strong>Key Finding</strong>
+
+              <br>
 
               Agents became more similar in cost and time
               preferences, but not consistently
@@ -1031,7 +1310,7 @@
           </div>
 
 
-          <!-- Test 2 -->
+          <!-- TEST 2 -->
 
           <div class="experiment">
 
@@ -1065,7 +1344,7 @@
               Ring Interaction Structure
             </div>
 
-            <!-- TODO: Insert verified ordering results -->
+            <!-- TODO: Insert ordering results -->
 
             <div class="figure-placeholder">
               Effects of Agent Ordering
@@ -1073,7 +1352,9 @@
 
             <div class="finding">
 
-              <strong>Preliminary Finding</strong><br>
+              <strong>Preliminary Finding</strong>
+
+              <br>
 
               Agent ordering showed no clear overall
               effect under the tested conditions,
@@ -1085,7 +1366,9 @@
           </div>
 
         </div>
+
       </div>
+
     </section>
 
 
@@ -1102,6 +1385,9 @@
         </h2>
 
         <div class="research-content content">
+
+
+          <!-- KEY FINDINGS -->
 
           <h3>Key Findings</h3>
 
@@ -1152,6 +1438,8 @@
           </div>
 
 
+          <!-- RESEARCH CONTRIBUTION -->
+
           <h3>Research Contribution</h3>
 
           <p>
@@ -1169,6 +1457,8 @@
             agent behavior through natural language.
           </p>
 
+
+          <!-- LIMITATIONS AND FUTURE WORK -->
 
           <div class="columns">
 
@@ -1235,6 +1525,8 @@
           </div>
 
 
+          <!-- TOWARD PREFERENCE CONTROL -->
+
           <h3>Toward Preference Control</h3>
 
           <p>
@@ -1267,21 +1559,29 @@
           <div class="finding has-text-centered">
 
             <strong>
+
               From Preference Measurement
               to Preference Control
+
             </strong>
 
           </div>
 
         </div>
+
       </div>
+
     </section>
-
-
 
   </main>
 
+
+  <!-- ====================================== -->
+  <!-- FOOTER -->
+  <!-- ====================================== -->
+
   <footer class="footer">
+
     <div class="container has-text-centered">
 
       <p>
@@ -1291,29 +1591,49 @@
       <br>
 
       <p>
+
         This website was built using the
+
         <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
+
           Academic Project Page Template
+
         </a>,
+
         adapted from the
+
         <a href="https://nerfies.github.io"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
+
           Nerfies
+
         </a>
+
         project page.
+
       </p>
 
       <p>
+
         Website template licensed under
+
         <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-           target="_blank" rel="noopener noreferrer">
+           target="_blank"
+           rel="noopener noreferrer">
+
           CC BY-SA 4.0
+
         </a>.
+
       </p>
 
     </div>
+
   </footer>
 
 </body>
+
 </html>
