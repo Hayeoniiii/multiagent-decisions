@@ -1,4 +1,303 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>How Do LLM Agents Make Decisions in Multi-Agent Systems?</title>
+
+  <meta name="author" content="김하연, 김형규">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <style>
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #263238;
+      background-color: #ffffff;
+    }
+
+    .project-header {
+      padding-top: 65px;
+      padding-bottom: 30px;
+    }
+
+    .project-title {
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #18354b;
+      max-width: 1000px;
+      margin: 0 auto 20px;
+    }
+
+    .project-subtitle {
+      font-size: 1.4rem;
+      color: #546575;
+      margin-bottom: 25px;
+    }
+
+    .author-name {
+      font-size: 1.25rem;
+      color: #21618c;
+      font-weight: 500;
+    }
+
+    .affiliation {
+      font-size: 1.05rem;
+      margin-top: 10px;
+      margin-bottom: 25px;
+      color: #657481;
+    }
+
+    .project-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #18354b;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .project-button:hover {
+      background-color: #28749a;
+      color: white;
+    }
+
+    .project-button[aria-disabled="true"] {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .section-heading {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #18354b;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section {
+      padding: 55px 24px;
+    }
+
+    .light-section {
+      background-color: #f5f7fa;
+    }
+
+    .research-content {
+      max-width: 900px;
+      margin: auto;
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+
+    .figure-placeholder {
+      background-color: #f0f4f8;
+      border: 2px dashed #b5c5d3;
+      border-radius: 12px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #718292;
+      padding: 30px;
+      margin: 25px 0;
+    }
+
+    .research-figure {
+      display: block;
+      width: 100%;
+      max-width: 950px;
+      height: auto;
+      margin: 25px auto;
+    }
+
+    .figure-caption {
+      font-size: 0.9rem;
+      text-align: center;
+      color: #718292;
+      margin-bottom: 25px;
+    }
+
+    .rq-card {
+      background-color: white;
+      border: 1px solid #dce4eb;
+      border-radius: 12px;
+      padding: 25px;
+      height: 100%;
+    }
+
+    .rq-number {
+      color: #28749a;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .rq-title {
+      color: #18354b;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .experiment {
+      margin-bottom: 55px;
+    }
+
+    .experiment-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #18354b;
+      margin-bottom: 15px;
+    }
+
+    .finding {
+      border-left: 4px solid #28749a;
+      padding: 15px 20px;
+      background-color: #f0f4f8;
+      margin: 20px 0;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 20px;
+      border-bottom: 1px solid #e5e9ed;
+    }
+
+    .navigation a {
+      color: #546575;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .navigation a:hover {
+      color: #21618c;
+    }
+
+    .footer {
+      padding: 35px 24px;
+      font-size: 0.85rem;
+      color: #718292;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <nav class="navigation">
+    <a href="#demo">Demo</a>
+    <a href="#overview">Overview</a>
+    <a href="#introduction">Introduction</a>
+    <a href="#research-questions">Research Questions</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#results">Results</a>
+    <a href="#conclusion">Conclusion</a>
+  </nav>
+
+  <main>
+
+    <!-- TITLE AND AUTHORS -->
+
+    <section class="project-header">
+      <div class="container has-text-centered">
+
+        <h1 class="project-title">
+          How Do LLM Agents Make Decisions
+          in Multi-Agent Systems?
+        </h1>
+
+        <p class="project-subtitle">
+          Effects of Personas and Inter-Agent Interactions
+        </p>
+
+        <div class="author-name">
+          김하연 &nbsp;&middot;&nbsp; 김형규
+        </div>
+
+        <p class="affiliation">
+          Hongik University
+        </p>
+
+        <span class="project-button" aria-disabled="true">
+          <i class="fas fa-file-pdf"></i>
+          Paper
+        </span>
+
+      </div>
+    </section>
+
+    <!-- DEMO -->
+
+    <section class="section" id="demo">
+      <div class="container is-max-desktop has-text-centered">
+
+        <h2 class="section-heading">Demo</h2>
+
+        <p class="research-content">
+          Explore how different LLM agents make decisions
+          under varying route conditions and personas.
+        </p>
+
+        <br>
+
+        <span class="project-button" aria-disabled="true">
+          <i class="fas fa-play"></i>
+          Open in Colab
+        </span>
+
+        <p class="figure-caption" style="margin-top: 15px;">
+          Interactive experiment notebook — coming soon
+        </p>
+
+      </div>
+    </section>
+
+    <!-- RESEARCH OVERVIEW -->
+
+    <section class="section light-section" id="overview">
+      <div class="container is-max-desktop">
+
+        <h2 class="section-heading">Research Overview</h2>
+
+        <div class="figure-placeholder">
+          Research Overview Figure
+          <br>
+          Decision Task → LLM Agents → Preferences
+        </div>
+
+        <p class="figure-caption">
+          Overview of our experimental framework for
+          quantifying decision-making preferences in LLM agents.
+        </p>
+
+      </div>
+    </section>
+
+
+      
     <!-- ====================================== -->
     <!-- INTRODUCTION -->
     <!-- ====================================== -->
@@ -977,3 +1276,44 @@
         </div>
       </div>
     </section>
+
+
+
+  </main>
+
+  <footer class="footer">
+    <div class="container has-text-centered">
+
+      <p>
+        Hongik University | 2026 Course Project
+      </p>
+
+      <br>
+
+      <p>
+        This website was built using the
+        <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+           target="_blank" rel="noopener noreferrer">
+          Academic Project Page Template
+        </a>,
+        adapted from the
+        <a href="https://nerfies.github.io"
+           target="_blank" rel="noopener noreferrer">
+          Nerfies
+        </a>
+        project page.
+      </p>
+
+      <p>
+        Website template licensed under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+           target="_blank" rel="noopener noreferrer">
+          CC BY-SA 4.0
+        </a>.
+      </p>
+
+    </div>
+  </footer>
+
+</body>
+</html>
