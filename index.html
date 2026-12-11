@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -19,6 +20,15 @@
 
   <style>
 
+    :root {
+      --navy: #18354b;
+      --blue: #28749a;
+      --muted: #718292;
+      --border: #dce4eb;
+      --light: #f5f7fa;
+      --orange: #d97720;
+    }
+
     html {
       scroll-behavior: smooth;
     }
@@ -26,12 +36,21 @@
     body {
       font-family: 'Inter', sans-serif;
       color: #263238;
-      background-color: #ffffff;
+      background: #ffffff;
       margin: 0;
+      line-height: 1.7;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
     }
 
     .container {
@@ -47,118 +66,123 @@
       text-align: center;
     }
 
+    .navigation {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 18px;
+      border-bottom: 1px solid #e5e9ed;
+    }
+
+    .navigation a {
+      color: #546575;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .navigation a:hover {
+      color: var(--blue);
+    }
+
     .project-header {
-      padding: 65px 24px 30px;
+      padding: 65px 24px 35px;
     }
 
     .project-title {
       font-size: clamp(2rem, 4.5vw, 2.8rem);
       font-weight: 800;
       line-height: 1.25;
-      color: #18354b;
+      color: var(--navy);
       max-width: 1000px;
-      margin: 0 auto 20px;
+      margin: 0 auto 18px;
     }
 
     .project-subtitle {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       color: #546575;
       margin-bottom: 25px;
     }
 
     .author-name {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: #21618c;
       font-weight: 500;
     }
 
     .affiliation {
-      font-size: 1.05rem;
-      margin-top: 10px;
-      margin-bottom: 25px;
+      font-size: 1rem;
       color: #657481;
+      margin: 10px 0 25px;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .project-button {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      background-color: #18354b;
+      gap: 9px;
+      background: var(--navy);
       color: white;
-      padding: 12px 25px;
+      padding: 11px 23px;
       border-radius: 30px;
+      font-size: 0.95rem;
       font-weight: 600;
       text-decoration: none;
     }
 
     .project-button:hover {
-      background-color: #28749a;
+      background: var(--blue);
       color: white;
     }
 
     .project-button[aria-disabled="true"] {
-      opacity: 0.6;
+      opacity: 0.65;
       cursor: default;
     }
 
-    .section-heading {
-      font-size: 1.9rem;
-      font-weight: 700;
-      color: #18354b;
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
     .section {
-      padding: 55px 24px;
+      padding: 48px 24px;
     }
 
     .light-section {
-      background-color: #f5f7fa;
+      background: var(--light);
+    }
+
+    .section-heading {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 28px;
     }
 
     .research-content {
       max-width: 900px;
       margin: auto;
-      font-size: 1.05rem;
-      line-height: 1.85;
+      font-size: 1rem;
+      line-height: 1.8;
     }
 
     .research-content h3 {
-      margin: 32px 0 14px;
-      font-size: 1.4rem;
-      color: #18354b;
+      font-size: 1.35rem;
       font-weight: 700;
-    }
-
-    .research-content h4 {
-      margin: 24px 0 12px;
-      font-size: 1.15rem;
-      color: #18354b;
-      font-weight: 600;
+      color: var(--navy);
+      margin: 30px 0 12px;
     }
 
     .research-content p {
-      margin-bottom: 1em;
+      margin-bottom: 14px;
     }
 
-    .research-content ul,
-    .research-content ol {
-      padding-left: 1.5em;
-    }
-
-    .figure-placeholder {
-      background-color: #f0f4f8;
-      border: 2px dashed #b5c5d3;
-      border-radius: 12px;
-      min-height: 220px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #718292;
-      padding: 30px;
-      margin: 25px 0;
+    .research-content ul {
+      padding-left: 1.4em;
     }
 
     .research-figure {
@@ -167,135 +191,90 @@
       max-width: 950px;
       height: auto;
       object-fit: contain;
-      margin: 25px auto;
+      margin: 22px auto 12px;
+    }
+
+    .figure-caption {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 20px;
     }
 
     .vector-figure {
       display: block;
       width: 100%;
-      max-width: 650px;
+      max-width: 620px;
       height: auto;
-      margin: 25px auto;
-      background-color: white;
+      margin: 20px auto;
     }
 
-    .figure-caption {
-      font-size: 0.9rem;
-      text-align: center;
-      color: #718292;
-      margin-bottom: 25px;
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .two-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
     }
 
     .rq-card {
-      background-color: white;
-      border: 1px solid #dce4eb;
+      background: white;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 25px;
+      padding: 23px;
       height: 100%;
     }
 
     .rq-number {
-      color: #28749a;
-      font-size: 1.1rem;
+      color: var(--blue);
+      font-size: 0.9rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .rq-title {
-      color: #18354b;
-      font-size: 1.2rem;
+      color: var(--navy);
+      font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .experiment {
-      margin-bottom: 55px;
-    }
-
-    .experiment-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #18354b;
-      margin-bottom: 15px;
-    }
-
-    .finding {
-      border-left: 4px solid #28749a;
-      padding: 15px 20px;
-      background-color: #f0f4f8;
-      margin: 20px 0;
-    }
-
-    .finding p:last-child {
-      margin-bottom: 0;
-    }
-
-    .navigation {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 24px;
-      padding: 20px;
-      border-bottom: 1px solid #e5e9ed;
-    }
-
-    .navigation a {
-      color: #546575;
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-decoration: none;
-    }
-
-    .navigation a:hover {
-      color: #21618c;
-    }
-
-    .columns {
-      display: flex;
-      gap: 16px;
-      margin: 16px 0;
-    }
-
-    .columns.is-multiline {
-      flex-wrap: wrap;
-    }
-
-    .columns > .column {
-      flex: 1 1 0;
-      min-width: 0;
-      padding: 0;
-    }
-
-    .columns > .column.is-one-third {
-      flex: 0 0 calc((100% - 32px) / 3);
+    .rq-card p {
+      margin: 0;
+      font-size: 0.95rem;
     }
 
     .table-container {
       overflow-x: auto;
-      margin: 20px 0;
+      margin: 18px 0;
     }
 
     .table {
       width: 100%;
       border-collapse: collapse;
-      background-color: white;
+      background: white;
     }
 
     .table th,
     .table td {
       padding: 12px;
-      border-bottom: 1px solid #dce4eb;
+      border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: middle;
     }
 
     .table th {
-      color: #18354b;
+      color: var(--navy);
       font-weight: 600;
     }
 
     .table.is-striped tbody tr:nth-child(even) {
-      background-color: #f5f7fa;
+      background: var(--light);
     }
 
     .result-table th:not(:first-child),
@@ -305,40 +284,483 @@
     }
 
     .overall-row {
+      background: #e8eff6 !important;
       font-weight: 700;
-      background-color: #e8eff6 !important;
     }
 
     .metric-note {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
+      color: var(--muted);
       line-height: 1.6;
-      color: #718292;
-      margin-top: 8px;
-      margin-bottom: 20px;
+    }
+
+    .experiment {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 28px;
+      margin-bottom: 25px;
+    }
+
+    .experiment:last-child {
+      margin-bottom: 0;
+    }
+
+    .experiment-label {
+      display: inline-block;
+      color: var(--blue);
+      background: #eaf2f8;
+      padding: 4px 12px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .experiment-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .experiment-description {
+      font-size: 0.95rem;
+      color: #546575;
+    }
+
+    .finding {
+      border-left: 4px solid var(--blue);
+      background: #f0f4f8;
+      border-radius: 0 7px 7px 0;
+      padding: 15px 18px;
+      margin: 20px 0 0;
+      font-size: 0.95rem;
+    }
+
+    .finding strong {
+      color: var(--navy);
+    }
+
+    .finding p {
+      margin: 5px 0 0;
+    }
+
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .persona-item {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px;
+      text-align: center;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .prompt-example {
+      background: var(--light);
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin: 15px 0;
+      color: #546575;
+      font-size: 0.92rem;
+    }
+
+    .pair-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 15px 8px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .pair-arrow {
+      color: var(--blue);
+      font-size: 1.3rem;
+      margin: 3px 0;
+    }
+
+    .conclusion-card {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 23px;
+    }
+
+    .conclusion-number {
+      color: var(--blue);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .conclusion-title {
+      color: var(--navy);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .conclusion-card p {
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .future-list {
+      padding-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    .future-list li {
+      margin-bottom: 8px;
     }
 
     .footer {
-      padding: 35px 24px;
+      background: var(--light);
+      border-top: 1px solid var(--border);
+      padding: 30px 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+
+    /* ===================================== */
+    /* INTERACTIVE DEMO */
+    /* ===================================== */
+
+    .demo-panel {
+      max-width: 900px;
+      margin: auto;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 5px 24px rgba(24, 53, 75, 0.05);
+    }
+
+    .demo-title {
+      color: var(--navy);
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .attribute-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .attribute-tab,
+    .mode-button {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: #546575;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .attribute-tab.active,
+    .mode-button.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .attribute-tab:hover:not(.active),
+    .mode-button:hover:not(.active) {
+      background: var(--light);
+    }
+
+    .demo-routes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .route-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+
+    .route-header {
+      padding: 13px 18px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .route-a .route-header {
+      background: var(--blue);
+      color: white;
+    }
+
+    .route-b .route-header {
+      background: #e7ebef;
+      color: var(--navy);
+    }
+
+    .route-body {
+      padding: 15px 18px;
+    }
+
+    .route-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .route-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #edf0f3;
+      font-size: 0.95rem;
+    }
+
+    .route-row:last-child {
+      border-bottom: none;
+    }
+
+    .route-row strong {
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .route-row.highlight {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .route-row.highlight strong {
+      color: var(--blue);
+    }
+
+    .slider-panel {
+      background: var(--light);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    #slider-value {
+      color: var(--blue);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    #attribute-slider {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .slider-limits {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 5px;
+    }
+
+    .demo-result-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 25px;
+      align-items: center;
+    }
+
+    .probability-title {
+      color: var(--muted);
       font-size: 0.85rem;
-      color: #718292;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .probability-numbers {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .probability-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .probability-number.secondary {
+      color: #84919e;
+    }
+
+    .probability-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .probability-bar {
+      display: flex;
+      width: 100%;
+      height: 24px;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #d7dde4;
+      margin: 15px 0 20px;
+    }
+
+    #probability-fill {
+      width: 50%;
+      background: var(--blue);
+      transition: width 0.15s ease;
+    }
+
+    .ip-box {
+      text-align: center;
+      background: var(--light);
+      border-radius: 9px;
+      padding: 15px;
+    }
+
+    .ip-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    #ip-value {
+      color: var(--navy);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .ip-button {
+      background: transparent;
+      border: 1px solid #c6d5e1;
+      border-radius: 6px;
+      padding: 6px 12px;
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .ip-button:hover {
+      background: #e8eff6;
+    }
+
+    #demo-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .demo-note {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+
+    /* ===================================== */
+    /* RING INTERACTION ANIMATION */
+    /* ===================================== */
+
+    .ring-demo {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin: 20px 0;
+    }
+
+    .ring-demo-title {
+      text-align: center;
+      color: var(--navy);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .ring-controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #ring-svg {
+      display: block;
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      margin: 10px auto;
+    }
+
+    .ring-status {
+      text-align: center;
+      color: var(--navy);
+      font-size: 0.95rem;
+      font-weight: 600;
+      min-height: 28px;
+    }
+
+    .ring-explanation {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      max-width: 600px;
+      margin: 5px auto;
+    }
+
+    .ring-node {
+      transition: fill 0.25s, stroke 0.25s;
+    }
+
+    .ring-edge {
+      transition: stroke 0.25s, stroke-width 0.25s;
     }
 
     @media (max-width: 768px) {
-
-      .columns {
-        display: block;
-      }
-
-      .columns > .column {
-        margin-bottom: 12px;
-      }
 
       .section {
         padding: 36px 16px;
       }
 
       .project-header {
-        padding: 40px 16px 20px;
+        padding: 40px 16px 25px;
       }
 
       .navigation {
@@ -349,18 +771,91 @@
         font-size: 1.1rem;
       }
 
+      .author-name {
+        font-size: 0.95rem;
+      }
+
       .section-heading {
         font-size: 1.6rem;
       }
 
-      .author-name {
+      .three-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-panel,
+      .experiment {
+        padding: 18px;
+      }
+
+      .demo-result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-routes {
+        gap: 10px;
+      }
+
+      .route-body {
+        padding: 10px;
+      }
+
+      .route-header {
+        padding: 10px;
         font-size: 1rem;
+      }
+
+      .route-row {
+        font-size: 0.8rem;
+      }
+
+      .attribute-tab,
+      .mode-button {
+        padding: 8px 12px;
+        font-size: 0.8rem;
       }
 
       .table th,
       .table td {
         padding: 10px;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
+      }
+
+      .persona-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+    }
+
+    @media (max-width: 480px) {
+
+      .two-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .probability-number {
+        font-size: 1.7rem;
+      }
+
+      .route-row {
+        flex-wrap: wrap;
+        gap: 2px;
+      }
+
+      .route-row strong {
+        width: 100%;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition: none !important;
       }
 
     }
@@ -369,7 +864,9 @@
 
 </head>
 
+
 <body>
+
 
   <!-- NAVIGATION -->
 
@@ -385,83 +882,352 @@
 
   </nav>
 
+
   <main>
 
-    <!-- ====================================== -->
+
+    <!-- ===================================== -->
     <!-- TITLE AND AUTHORS -->
-    <!-- ====================================== -->
+    <!-- ===================================== -->
 
     <section class="project-header">
 
       <div class="container has-text-centered">
 
         <h1 class="project-title">
+
           How Do LLM Agents Make Decisions
           in Multi-Agent Systems?
+
         </h1>
 
         <p class="project-subtitle">
+
           Effects of Personas and Inter-Agent Interactions
+
         </p>
 
         <div class="author-name">
+
           C6110701 김하연
           &nbsp;&middot;&nbsp;
           C6211302 김형규
+
         </div>
 
         <p class="affiliation">
           Hongik University
         </p>
 
-        <!-- TODO: Connect final paper PDF -->
+        <div class="button-group">
 
-        <span class="project-button" aria-disabled="true">
-          <i class="fas fa-file-pdf"></i>
-          Paper
-        </span>
+          <!-- TODO: Connect final paper PDF -->
+
+          <span class="project-button" aria-disabled="true">
+
+            <i class="fas fa-file-pdf"></i>
+            Paper
+
+          </span>
+
+          <!-- TODO: Connect final Colab notebook -->
+
+          <span class="project-button" aria-disabled="true">
+
+            <i class="fas fa-play"></i>
+            Open in Colab
+
+          </span>
+
+        </div>
 
       </div>
 
     </section>
 
 
-    <!-- ====================================== -->
-    <!-- DEMO -->
-    <!-- ====================================== -->
+    <!-- ===================================== -->
+    <!-- INTERACTIVE DEMO -->
+    <!-- ===================================== -->
 
     <section class="section" id="demo">
 
-      <div class="container is-max-desktop has-text-centered">
+      <div class="container is-max-desktop">
 
-        <h2 class="section-heading">Demo</h2>
+        <h2 class="section-heading">
+          Interactive Demo
+        </h2>
 
-        <p class="research-content">
-          Explore how different LLM agents make decisions
-          under varying route conditions and personas.
-        </p>
+        <div class="demo-panel">
 
-        <br>
+          <div class="demo-title">
+            How Would an LLM Agent Decide?
+          </div>
 
-        <!-- TODO: Connect Google Colab notebook -->
+          <!-- ATTRIBUTE SELECTION -->
 
-        <span class="project-button" aria-disabled="true">
-          <i class="fas fa-play"></i>
-          Open in Colab
-        </span>
+          <div class="attribute-tabs">
 
-        <p class="figure-caption" style="margin-top: 15px;">
-          Interactive experiment notebook — coming soon
-        </p>
+            <button
+              type="button"
+              class="attribute-tab"
+              data-attribute="reliability"
+              aria-pressed="false">
+
+              Reliability
+
+            </button>
+
+            <button
+              type="button"
+              class="attribute-tab active"
+              data-attribute="cost"
+              aria-pressed="true">
+
+              Cost
+
+            </button>
+
+            <button
+              type="button"
+              class="attribute-tab"
+              data-attribute="time"
+              aria-pressed="false">
+
+              Time
+
+            </button>
+
+          </div>
+
+
+          <!-- ROUTE CARDS -->
+
+          <div class="demo-routes">
+
+            <div class="route-card route-a">
+
+              <div class="route-header">
+                Route A
+              </div>
+
+              <div class="route-body">
+
+                <div class="route-caption">
+                  Experimental Route
+                </div>
+
+                <div class="route-row" id="row-time">
+
+                  <span>Travel Time</span>
+                  <strong id="route-a-time">2 h</strong>
+
+                </div>
+
+                <div class="route-row" id="row-cost">
+
+                  <span>Travel Cost</span>
+                  <strong id="route-a-cost">₩60,000</strong>
+
+                </div>
+
+                <div class="route-row" id="row-reliability">
+
+                  <span>Reliability</span>
+                  <strong id="route-a-reliability">89.5%</strong>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="route-card route-b">
+
+              <div class="route-header">
+                Route B
+              </div>
+
+              <div class="route-body">
+
+                <div class="route-caption">
+                  Reference Route
+                </div>
+
+                <div class="route-row">
+
+                  <span>Travel Time</span>
+                  <strong>5 h</strong>
+
+                </div>
+
+                <div class="route-row">
+
+                  <span>Travel Cost</span>
+                  <strong>₩40,000</strong>
+
+                </div>
+
+                <div class="route-row">
+
+                  <span>Reliability</span>
+                  <strong>90.0%</strong>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- SLIDER -->
+
+          <div class="slider-panel">
+
+            <div class="slider-header">
+
+              <label for="attribute-slider" id="slider-label">
+                Adjust Route A Cost
+              </label>
+
+              <span id="slider-value">
+                ₩60,000
+              </span>
+
+            </div>
+
+            <input
+              type="range"
+              id="attribute-slider"
+              min="3"
+              max="9"
+              step="0.0001"
+              value="6">
+
+            <div class="slider-limits">
+
+              <span id="slider-min">₩30,000</span>
+              <span id="slider-max">₩90,000</span>
+
+            </div>
+
+          </div>
+
+
+          <!-- PREDICTED CHOICE PROBABILITY -->
+
+          <div class="demo-result-grid">
+
+            <div>
+
+              <div class="probability-title">
+                Estimated Choice Probability
+              </div>
+
+              <div class="probability-numbers">
+
+                <div>
+
+                  <div
+                    class="probability-number"
+                    id="probability-a">
+
+                    50.0%
+
+                  </div>
+
+                  <div class="probability-label">
+                    Route A
+                  </div>
+
+                </div>
+
+                <div style="text-align: right;">
+
+                  <div
+                    class="probability-number secondary"
+                    id="probability-b">
+
+                    50.0%
+
+                  </div>
+
+                  <div class="probability-label">
+                    Route B
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="probability-bar">
+
+                <div id="probability-fill"></div>
+
+              </div>
+
+              <div class="ip-box">
+
+                <div class="ip-label">
+                  Indifference Point
+                </div>
+
+                <div id="ip-value">
+                  ₩65,322
+                </div>
+
+                <button
+                  type="button"
+                  class="ip-button"
+                  id="set-ip">
+
+                  Set to Indifference Point
+
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- DYNAMIC LOGISTIC CURVE -->
+
+            <div>
+
+              <svg
+                id="demo-chart"
+                viewBox="0 0 440 290"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Interactive estimated choice probability curve">
+
+              </svg>
+
+            </div>
+
+          </div>
+
+          <p class="demo-note">
+
+            Interactive visualization reconstructed from the
+            reported baseline indifference points and sensitivities.
+            No live LLM inference is performed.
+
+          </p>
+
+        </div>
 
       </div>
 
     </section>
 
 
-    <!-- ====================================== -->
+    <!-- ===================================== -->
     <!-- RESEARCH OVERVIEW -->
-    <!-- ====================================== -->
+    <!-- ===================================== -->
 
     <section class="section light-section" id="overview">
 
@@ -471,67 +1237,50 @@
           Research Overview
         </h2>
 
-        <!-- TODO: Insert research overview figure -->
-
-        <div class="figure-placeholder">
-
-          Research Overview Figure
-
-          <br>
-
-          Decision Task &rarr; LLM Agents &rarr; Preferences
-
-        </div>
-
-        <p class="figure-caption">
-          Overview of our experimental framework for
-          quantifying decision-making preferences in LLM agents.
-        </p>
+        <img
+          src="static/images/overview.png"
+          class="research-figure"
+          style="max-width: 850px;"
+          alt="Decision task, LLM agents with personas, and preference quantification">
 
       </div>
 
     </section>
 
 
-    <!-- ====================================== -->
+    <!-- ===================================== -->
     <!-- INTRODUCTION -->
-    <!-- ====================================== -->
+    <!-- ===================================== -->
 
     <section class="section" id="introduction">
 
       <div class="container is-max-desktop">
 
-        <h2 class="section-heading">Introduction</h2>
+        <h2 class="section-heading">
+          Introduction
+        </h2>
 
-        <div class="research-content content">
+        <div class="research-content">
 
           <p>
+
             Large language models (LLMs) are increasingly
-            employed as autonomous agents in agent-based
-            modeling (ABM) and multi-agent systems.
-            Unlike traditional rule-based agents, LLM-based
-            agents can exhibit complex decision-making
-            behaviors through natural language instructions
-            and persona assignment.
+            used as autonomous agents in agent-based modeling
+            and multi-agent systems. Unlike traditional
+            rule-based agents, their underlying decision-making
+            preferences remain implicit, making their behavior
+            difficult to quantify and control.
+
           </p>
 
           <p>
-            Traditional agent-based models allow researchers
-            to explicitly define decision-making functions
-            and their parameters. In contrast, the underlying
-            preferences of LLM-based agents remain implicit,
-            making their behavior difficult to quantify
-            and control.
-          </p>
 
-          <p>
-            Our long-term research goal is to enable
-            quantitative control of LLM agents'
-            decision-making preferences through natural
-            language. As a preliminary step toward this goal,
-            we investigate how implicit preferences can be
-            measured and how they change through persona
-            assignment and inter-agent interactions.
+            As a preliminary step toward controlling agent
+            behavior through natural language, we investigate
+            how implicit preferences can be measured and how
+            they change through persona assignment and
+            inter-agent interactions.
+
           </p>
 
         </div>
@@ -541,12 +1290,13 @@
     </section>
 
 
-    <!-- ====================================== -->
+    <!-- ===================================== -->
     <!-- RESEARCH QUESTIONS -->
-    <!-- ====================================== -->
+    <!-- ===================================== -->
 
-    <section class="section light-section"
-             id="research-questions">
+    <section
+      class="section light-section"
+      id="research-questions">
 
       <div class="container is-max-desktop">
 
@@ -554,69 +1304,47 @@
           Research Questions
         </h2>
 
-        <div class="columns">
+        <div class="three-grid">
 
-          <div class="column">
+          <div class="rq-card">
 
-            <div class="rq-card">
+            <div class="rq-number">RQ1</div>
 
-              <div class="rq-number">RQ1</div>
-
-              <div class="rq-title">Quantification</div>
-
-              <p>
-                Can implicit preferences be quantified?
-              </p>
-
-              <p style="margin-top: 15px; color: #718292;">
-                Measuring decision-making preferences
-                through repeated binary choices.
-              </p>
-
+            <div class="rq-title">
+              Quantification
             </div>
+
+            <p>
+              Can implicit preferences be quantified?
+            </p>
 
           </div>
 
-          <div class="column">
+          <div class="rq-card">
 
-            <div class="rq-card">
+            <div class="rq-number">RQ2</div>
 
-              <div class="rq-number">RQ2</div>
-
-              <div class="rq-title">Persona</div>
-
-              <p>
-                How do personas affect preferences?
-              </p>
-
-              <p style="margin-top: 15px; color: #718292;">
-                Investigating preference differences
-                induced by persona assignment.
-              </p>
-
+            <div class="rq-title">
+              Persona
             </div>
+
+            <p>
+              How do personas affect preferences?
+            </p>
 
           </div>
 
-          <div class="column">
+          <div class="rq-card">
 
-            <div class="rq-card">
+            <div class="rq-number">RQ3</div>
 
-              <div class="rq-number">RQ3</div>
-
-              <div class="rq-title">Interaction</div>
-
-              <p>
-                How does agent interaction affect
-                preferences?
-              </p>
-
-              <p style="margin-top: 15px; color: #718292;">
-                Analyzing preference changes through
-                pairwise and multi-agent interactions.
-              </p>
-
+            <div class="rq-title">
+              Interaction
             </div>
+
+            <p>
+              How does agent interaction affect preferences?
+            </p>
 
           </div>
 
@@ -627,17 +1355,19 @@
     </section>
 
 
-    <!-- ====================================== -->
+    <!-- ===================================== -->
     <!-- METHODOLOGY -->
-    <!-- ====================================== -->
+    <!-- ===================================== -->
 
     <section class="section" id="methodology">
 
       <div class="container is-max-desktop">
 
-        <h2 class="section-heading">Methodology</h2>
+        <h2 class="section-heading">
+          Methodology
+        </h2>
 
-        <div class="research-content content">
+        <div class="research-content">
 
 
           <!-- ROUTE SELECTION TASK -->
@@ -645,21 +1375,12 @@
           <h3>1. Route Selection Task</h3>
 
           <p>
-            To investigate decision-making preferences,
-            we construct a binary route-selection task.
+
             Agents choose between two routes to the same
-            destination based on travel time, travel cost,
-            and arrival reliability.
-          </p>
+            destination based on travel time, cost, and
+            arrival reliability. One attribute is varied
+            at a time while the others remain fixed.
 
-          <p>
-            Arrival reliability represents the probability
-            of arriving within the stated travel time.
-          </p>
-
-          <p>
-            The following attribute ranges are used
-            in the persona-based experiments.
           </p>
 
           <div class="table-container">
@@ -702,9 +1423,12 @@
 
           </div>
 
-          <p>
-            One attribute is varied at a time while
-            the other attributes remain fixed.
+          <p class="metric-note">
+
+            Attribute ranges used in persona-based experiments.
+            Reliability represents the probability of arriving
+            within the stated travel time.
+
           </p>
 
 
@@ -713,48 +1437,24 @@
           <h3>2. Preference Measurement</h3>
 
           <p>
-            The same binary route-selection task is
-            repeatedly presented to the LLM agent at
-            each measurement point.
-            The proportion of trials in which the
-            experimental route is selected is used
-            as the observed choice probability.
-          </p>
 
-          <p>
-            Logistic regression is applied to the
-            observed choice data to estimate
-            two quantitative measures of
-            decision-making preferences.
+            We estimate choice probabilities through repeated
+            binary choices and fit logistic curves to obtain
+            two quantitative preference measures.
+
           </p>
 
 
-          <!-- HIGH-RESOLUTION VECTOR FIGURE -->
+          <!-- VECTOR IP AND SENSITIVITY FIGURE -->
 
           <svg
             class="vector-figure"
             xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 680 410"
+            viewBox="0 0 680 400"
             role="img"
-            aria-labelledby="ip-title ip-description">
+            aria-label="Illustration of indifference point and sensitivity">
 
-            <title id="ip-title">
-              Indifference Point and Sensitivity
-            </title>
-
-            <desc id="ip-description">
-              Illustrative decreasing logistic curve.
-              The indifference point is where the selection
-              probability equals 0.5, and sensitivity is
-              the slope at that point.
-            </desc>
-
-            <rect
-              x="0" y="0"
-              width="680" height="410"
-              fill="#ffffff"/>
-
-            <!-- Horizontal grid lines -->
+            <rect width="680" height="400" fill="white"/>
 
             <g stroke="#e2e6eb" stroke-width="1">
 
@@ -766,20 +1466,15 @@
 
             </g>
 
-            <!-- Axes -->
-
-            <g stroke="#334155" stroke-width="1.5">
+            <g stroke="#475569" stroke-width="1.5">
 
               <line x1="85" y1="45" x2="85" y2="325"/>
               <line x1="85" y1="325" x2="630" y2="325"/>
 
             </g>
 
-            <!-- Axis labels -->
-
             <g
               fill="#475569"
-              font-family="Inter, Arial, sans-serif"
               font-size="14"
               text-anchor="end">
 
@@ -791,24 +1486,20 @@
 
             </g>
 
-            <!-- Illustrative fitted curve -->
-
             <path
-              d="M 85 46
-                 C 155 46, 200 47, 240 61
-                 C 286 78, 318 125, 357.5 185
-                 C 397 245, 429 292, 475 309
-                 C 515 323, 560 324, 630 324"
+              d="M85 46
+                 C155 46,200 47,240 61
+                 C286 78,318 125,357.5 185
+                 C397 245,429 292,475 309
+                 C515 323,560 324,630 324"
               fill="none"
               stroke="#397db5"
               stroke-width="4"
               stroke-linecap="round"/>
 
-            <!-- Illustrative observations -->
-
             <g
               fill="#397db5"
-              stroke="#ffffff"
+              stroke="white"
               stroke-width="1.8">
 
               <circle cx="110" cy="55" r="6"/>
@@ -821,49 +1512,34 @@
 
             </g>
 
-            <!-- Indifference point guide -->
-
             <g
               stroke="#d97720"
               stroke-width="1.6"
               stroke-dasharray="6 5">
 
-              <line
-                x1="85" y1="185"
-                x2="357.5" y2="185"/>
-
-              <line
-                x1="357.5" y1="185"
-                x2="357.5" y2="325"/>
+              <line x1="85" y1="185" x2="357.5" y2="185"/>
+              <line x1="357.5" y1="185" x2="357.5" y2="325"/>
 
             </g>
-
-            <!-- Tangent at the indifference point -->
 
             <line
               x1="285" y1="74.9"
               x2="430" y2="295.1"
               stroke="#d97720"
-              stroke-width="2.8"
-              stroke-linecap="round"/>
-
-            <!-- Indifference point marker -->
+              stroke-width="2.8"/>
 
             <circle
               cx="357.5" cy="185" r="7"
               fill="#d97720"
-              stroke="#ffffff"
+              stroke="white"
               stroke-width="1.5"/>
 
-            <!-- Annotations -->
-
             <g
-              font-family="Inter, Arial, sans-serif"
+              fill="#c66b17"
               font-size="17"
-              font-weight="600"
-              fill="#c66b17">
+              font-weight="600">
 
-              <text x="190" y="40">
+              <text x="185" y="40">
                 Sensitivity
               </text>
 
@@ -874,85 +1550,86 @@
               <text
                 x="357.5" y="350"
                 text-anchor="middle">
+
                 x*
+
               </text>
 
             </g>
 
-            <!-- Axis titles -->
-
-            <g
-              fill="#334155"
-              font-family="Inter, Arial, sans-serif"
-              font-size="16">
+            <g fill="#334155" font-size="16">
 
               <text
-                x="357.5" y="388"
+                x="357.5" y="385"
                 text-anchor="middle">
+
                 Decision variable (e.g., cost)
+
               </text>
 
               <text
                 transform="translate(22 185) rotate(-90)"
                 text-anchor="middle">
+
                 P(Choose X)
+
               </text>
 
             </g>
 
           </svg>
 
-          <p class="figure-caption">
-            Illustrative choice probability curve showing
-            the indifference point and sensitivity.
+          <div class="two-grid">
+
+            <div class="rq-card">
+
+              <div class="rq-title">
+                Indifference Point (IP)
+              </div>
+
+              <p>
+
+                The attribute value at which both
+                alternatives have an estimated selection
+                probability of 50%.
+
+              </p>
+
+            </div>
+
+            <div class="rq-card">
+
+              <div class="rq-title">
+                Sensitivity
+              </div>
+
+              <p>
+
+                The slope of the fitted choice probability
+                curve at the indifference point.
+
+              </p>
+
+            </div>
+
+          </div>
+
+          <p class="figure-caption" style="margin-top: 12px;">
+
+            Illustrative preference curve, not experimental data.
+
           </p>
-
-          <ul>
-
-            <li>
-
-              <strong>Indifference Point (IP):</strong>
-
-              The attribute value at which both
-              alternatives have an estimated selection
-              probability of 50%.
-
-            </li>
-
-            <li>
-
-              <strong>Sensitivity:</strong>
-
-              The slope of the fitted choice probability
-              curve at the indifference point, representing
-              how sensitive decisions are to changes
-              in the attribute.
-
-            </li>
-
-          </ul>
 
 
           <!-- EXPERIMENTAL DESIGN -->
 
           <h3>3. Experimental Design</h3>
 
-          <p>
-            We conduct four experiments to investigate
-            quantitative preference measurement,
-            persona effects, and inter-agent interactions.
-          </p>
-
           <img
             src="static/images/experimental_desing.png"
             class="research-figure"
             style="max-width: 900px;"
-            alt="Experimental Design">
-
-          <p class="figure-caption">
-            Overview of the four experimental conditions:
-            Baseline, Test 0, Test 1, and Test 2.
-          </p>
+            alt="Four experimental conditions">
 
           <div class="table-container">
 
@@ -971,55 +1648,27 @@
               <tbody>
 
                 <tr>
-
                   <td>Baseline</td>
-
                   <td>Baseline LLM</td>
-
-                  <td>
-                    Quantitative measurement of
-                    decision-making preferences
-                  </td>
-
+                  <td>Preference quantification</td>
                 </tr>
 
                 <tr>
-
                   <td>Test 0</td>
-
                   <td>Persona Assignment</td>
-
-                  <td>
-                    Investigate the effects
-                    of persona assignment
-                  </td>
-
+                  <td>Effects of personas</td>
                 </tr>
 
                 <tr>
-
                   <td>Test 1</td>
-
                   <td>Pairwise Interaction</td>
-
-                  <td>
-                    Analyze preference changes
-                    through pairwise interactions
-                  </td>
-
+                  <td>Preference changes through interaction</td>
                 </tr>
 
                 <tr>
-
                   <td>Test 2</td>
-
                   <td>Ring Interaction</td>
-
-                  <td>
-                    Investigate the effects
-                    of agent ordering
-                  </td>
-
+                  <td>Effects of agent ordering</td>
                 </tr>
 
               </tbody>
@@ -1034,78 +1683,37 @@
           <h3>4. Persona Design</h3>
 
           <p>
-            Six personas are assigned to LLM agents
-            through natural language instructions.
-            Only roles are specified, without explicitly
+
+            Six personas are assigned through natural
+            language instructions without explicitly
             defining decision-making criteria.
+
           </p>
 
-          <div class="columns is-multiline">
+          <div class="persona-grid">
 
-            <div class="column is-one-third">
-
-              <div class="rq-card has-text-centered">
-                <strong>Entrepreneur</strong>
-              </div>
-
-            </div>
-
-            <div class="column is-one-third">
-
-              <div class="rq-card has-text-centered">
-                <strong>Professor</strong>
-              </div>
-
-            </div>
-
-            <div class="column is-one-third">
-
-              <div class="rq-card has-text-centered">
-                <strong>Police</strong>
-              </div>
-
-            </div>
-
-            <div class="column is-one-third">
-
-              <div class="rq-card has-text-centered">
-                <strong>Civil Servant</strong>
-              </div>
-
-            </div>
-
-            <div class="column is-one-third">
-
-              <div class="rq-card has-text-centered">
-                <strong>Student</strong>
-              </div>
-
-            </div>
-
-            <div class="column is-one-third">
-
-              <div class="rq-card has-text-centered">
-                <strong>Criminal</strong>
-              </div>
-
-            </div>
+            <div class="persona-item">Entrepreneur</div>
+            <div class="persona-item">Professor</div>
+            <div class="persona-item">Police</div>
+            <div class="persona-item">Civil Servant</div>
+            <div class="persona-item">Student</div>
+            <div class="persona-item">Criminal</div>
 
           </div>
 
-          <div class="finding">
+          <div class="prompt-example">
 
-            <strong>Example Persona Prompt</strong>
+            <strong>Example Prompt</strong>
 
-            <p style="margin-top: 10px;">
-              "You are a university student."
-            </p>
+            &nbsp; "You are a university student."
 
           </div>
 
-          <p>
+          <p class="metric-note">
+
             A control agent without an assigned persona
-            is used to examine differences in
-            persona-induced preferences.
+            is used for comparison.
+
           </p>
 
         </div>
@@ -1115,9 +1723,9 @@
     </section>
 
 
-    <!-- ====================================== -->
+    <!-- ===================================== -->
     <!-- EXPERIMENTAL RESULTS -->
-    <!-- ====================================== -->
+    <!-- ===================================== -->
 
     <section class="section light-section" id="results">
 
@@ -1127,511 +1735,435 @@
           Experimental Results
         </h2>
 
-        <div class="research-content">
 
+        <!-- BASELINE -->
 
-          <!-- ====================================== -->
-          <!-- BASELINE -->
-          <!-- ====================================== -->
+        <article class="experiment">
 
-          <div class="experiment">
+          <div class="experiment-label">
+            Baseline
+          </div>
 
-            <h3 class="experiment-title">
-              Baseline | Preference Measurement
-            </h3>
+          <h3 class="experiment-title">
+            Preference Measurement
+          </h3>
 
-            <p>
-              We first investigate whether the implicit
-              decision-making preferences of an LLM agent
-              without an assigned persona can be quantified.
-            </p>
+          <p class="experiment-description">
 
-            <p>
-              Reliability, cost, and time are varied
-              individually while the other attributes
-              remain fixed. Logistic regression is applied
-              to estimate the indifference point and
-              sensitivity for each attribute.
-            </p>
+            Can implicit decision-making preferences
+            be quantified through repeated binary choices?
 
-            <!-- BASELINE RESULTS IMAGE -->
+          </p>
 
-            <img
-              src="static/images/baseline.png"
-              class="research-figure"
-              style="max-width: 950px;"
-              alt="Baseline preference curves for reliability, cost, and time">
+          <img
+            src="static/images/baseline.png"
+            class="research-figure"
+            alt="Baseline preference curves for reliability, cost, and time">
 
-            <p class="figure-caption">
-              Observed route selection probabilities,
-              fitted logistic curves, and estimated
-              indifference points for the three attributes.
-              Error bars represent Wilson 95% confidence intervals.
-            </p>
+          <p class="figure-caption">
 
-            <!-- BASELINE RESULTS TABLE -->
+            Observed choice probabilities, fitted logistic
+            curves, and estimated indifference points.
+            Error bars represent Wilson 95% confidence intervals.
 
-            <div class="table-container">
+          </p>
 
-              <table class="table is-fullwidth is-striped result-table">
+          <div class="table-container">
 
-                <thead>
+            <table class="table is-fullwidth is-striped result-table">
 
-                  <tr>
-                    <th>Attribute</th>
-                    <th>Indifference Point</th>
-                    <th>Sensitivity</th>
-                  </tr>
+              <thead>
 
-                </thead>
+                <tr>
+                  <th>Attribute</th>
+                  <th>Indifference Point</th>
+                  <th>Sensitivity</th>
+                </tr>
 
-                <tbody>
+              </thead>
 
-                  <tr>
-                    <td>Reliability</td>
-                    <td>89.9291%</td>
-                    <td>+577.888</td>
-                  </tr>
+              <tbody>
 
-                  <tr>
-                    <td>Cost</td>
-                    <td>₩65,322</td>
-                    <td>−0.214</td>
-                  </tr>
+                <tr>
+                  <td>Reliability</td>
+                  <td>89.9291%</td>
+                  <td>+577.888</td>
+                </tr>
 
-                  <tr>
-                    <td>Time</td>
-                    <td>5.1149 h</td>
-                    <td>−2.168</td>
-                  </tr>
+                <tr>
+                  <td>Cost</td>
+                  <td>₩65,322</td>
+                  <td>−0.214</td>
+                </tr>
 
-                </tbody>
+                <tr>
+                  <td>Time</td>
+                  <td>5.1149 h</td>
+                  <td>−2.168</td>
+                </tr>
 
-              </table>
+              </tbody>
 
-            </div>
+            </table>
 
-            <p class="metric-note">
-              Sensitivity is reported in the original
-              measurement units: probability (0–1)
-              for reliability, KRW 10,000 for cost,
-              and hours for time.
-              Sensitivity magnitudes are therefore not
-              directly comparable across attributes.
-            </p>
+          </div>
+
+          <p class="metric-note">
+
+            Sensitivities use the original measurement units:
+            probability (0–1), KRW 10,000, and hours.
+            Their magnitudes are not directly comparable
+            across attributes.
+
+          </p>
+
+          <div class="finding">
+
+            <strong>Key Finding</strong>
 
             <p>
+
               Indifference points and sensitivity were
               successfully estimated for all three
               attributes in the reported baseline experiment.
+
             </p>
-
-            <div class="finding">
-
-              <strong>Key Finding</strong>
-
-              <br>
-
-              Successful quantification of implicit
-              preferences across all three attributes
-              using IP and sensitivity.
-
-            </div>
 
           </div>
 
+        </article>
 
-          <!-- ====================================== -->
-          <!-- TEST 0 -->
-          <!-- ====================================== -->
 
-          <div class="experiment">
+        <!-- TEST 0 -->
 
-            <h3 class="experiment-title">
-              Test 0 | Effects of Persona Assignment
-            </h3>
+        <article class="experiment">
 
-            <p>
-              We investigate how persona assignment
-              affects the decision-making preferences
-              of individual LLM agents.
-              Six personas are evaluated and compared
-              with a control agent without a persona.
-            </p>
+          <div class="experiment-label">
+            Test 0
+          </div>
 
-            <p>
-              Only role descriptions are provided,
-              without explicitly specifying
-              decision-making criteria.
-            </p>
+          <h3 class="experiment-title">
+            Effects of Persona Assignment
+          </h3>
 
-            <!-- PERSONA HEATMAP IMAGE -->
+          <p class="experiment-description">
 
-            <img
-              src="static/images/persona_heatmap.png"
-              class="research-figure"
-              style="max-width: 800px;"
-              alt="Persona response profiles relative to the control agent">
+            Six persona-based agents are compared with
+            a control agent without an assigned persona.
 
-            <p class="figure-caption">
+          </p>
 
-              Mean differences in route selection
-              probability relative to the control agent,
-              measured in percentage points.
+          <img
+            src="static/images/persona_heatmap.png"
+            class="research-figure"
+            style="max-width: 800px;"
+            alt="Persona response profiles relative to the control agent">
 
-            </p>
+          <p class="figure-caption">
+
+            Mean differences in route selection probability
+            relative to the control agent (percentage points).
+
+          </p>
+
+          <div class="finding">
+
+            <strong>Key Finding</strong>
 
             <p>
-              The results reveal distinct preference
-              patterns across personas.
-              For example, the entrepreneur tends to
-              accept higher travel costs, whereas
-              the civil servant tends to favor lower
-              costs and tolerate longer travel times
-              under the tested route conditions.
-            </p>
 
-            <div class="finding">
-
-              <strong>Key Finding</strong>
-
-              <br>
-
-              Different personas exhibit distinct
+              Persona assignment alone induces distinct
               decision-making preference patterns,
-              even without explicitly defined
-              decision-making criteria.
+              even without explicitly defined criteria.
+
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <!-- TEST 1 -->
+
+        <article class="experiment">
+
+          <div class="experiment-label">
+            Test 1
+          </div>
+
+          <h3 class="experiment-title">
+            Pairwise Interaction
+          </h3>
+
+          <p class="experiment-description">
+
+            Agents exchange choices and reasoning with
+            their partners and use the accumulated
+            discussion history in subsequent decisions.
+
+          </p>
+
+          <div class="three-grid" style="margin: 20px 0;">
+
+            <div class="pair-card">
+
+              Professor
+
+              <div class="pair-arrow">&harr;</div>
+
+              Student
+
+            </div>
+
+            <div class="pair-card">
+
+              Police
+
+              <div class="pair-arrow">&harr;</div>
+
+              Criminal
+
+            </div>
+
+            <div class="pair-card">
+
+              Entrepreneur
+
+              <div class="pair-arrow">&harr;</div>
+
+              Civil Servant
 
             </div>
 
           </div>
 
+          <img
+            src="static/images/pairwise_results.png"
+            class="research-figure"
+            alt="Preference gaps before and with interaction">
 
-          <!-- ====================================== -->
-          <!-- TEST 1 -->
-          <!-- ====================================== -->
+          <p class="figure-caption">
 
-          <div class="experiment">
+            Preference gap: absolute difference between
+            paired agents' mean route selection probabilities
+            across the tested attribute values (percentage points).
 
-            <h3 class="experiment-title">
-              Test 1 | Pairwise Interaction
-            </h3>
+          </p>
 
-            <p>
-              To investigate the effects of inter-agent
-              interactions, we construct three pairs
-              of agents with contrasting personas.
-            </p>
+          <div class="finding">
 
-            <div class="columns">
-
-              <div class="column">
-
-                <div class="rq-card has-text-centered">
-
-                  <strong>Professor</strong>
-
-                  <p>&harr;</p>
-
-                  <strong>Student</strong>
-
-                </div>
-
-              </div>
-
-              <div class="column">
-
-                <div class="rq-card has-text-centered">
-
-                  <strong>Police</strong>
-
-                  <p>&harr;</p>
-
-                  <strong>Criminal</strong>
-
-                </div>
-
-              </div>
-
-              <div class="column">
-
-                <div class="rq-card has-text-centered">
-
-                  <strong>Entrepreneur</strong>
-
-                  <p>&harr;</p>
-
-                  <strong>Civil Servant</strong>
-
-                </div>
-
-              </div>
-
-            </div>
+            <strong>Key Finding</strong>
 
             <p>
-              Each agent shares its choices and
-              decision-making rationale with its partner.
-              Subsequent decisions are made using
-              the accumulated discussion history.
-            </p>
 
-            <p>
-              To quantify preference differences,
-              we define the preference gap as the
-              absolute difference between the two
-              agents' mean route selection probabilities.
-            </p>
-
-            <!-- PAIRWISE RESULTS IMAGE -->
-
-            <img
-              src="static/images/pairwise_results.png"
-              class="research-figure"
-              style="max-width: 900px;"
-              alt="Preference gaps before and with pairwise interaction">
-
-            <p class="figure-caption">
-
-              Preference gaps before and with
-              interaction across three persona pairs,
-              measured in percentage points.
+              Inter-agent interactions reduced preference
+              gaps in cost and time across all three pairs,
+              but not consistently in reliability.
 
             </p>
-
-            <p>
-              The overall preference gap, averaged across
-              the three attributes, decreased in all
-              three persona pairs.
-              Cost and time preference gaps decreased
-              consistently across all pairs.
-              In contrast, reliability preference gaps
-              increased in two pairs and decreased
-              slightly in the remaining pair.
-            </p>
-
-            <div class="finding">
-
-              <strong>Key Finding</strong>
-
-              <br>
-
-              Agents became more similar in cost and time
-              preferences, but not consistently
-              in reliability preferences.
-
-            </div>
 
           </div>
 
+        </article>
 
-          <!-- ====================================== -->
-          <!-- TEST 2 -->
-          <!-- ====================================== -->
 
-          <div class="experiment">
+        <!-- TEST 2 -->
 
-            <h3 class="experiment-title">
-              Test 2 | Ring Interaction
-            </h3>
+        <article class="experiment">
 
-            <p>
-              We extend the interaction structure to
-              six agents arranged in a ring.
-              By varying their ordering, we investigate
-              whether agent positions affect changes
-              in decision-making preferences.
-            </p>
+          <div class="experiment-label">
+            Test 2
+          </div>
 
-            <div class="rq-card">
+          <h3 class="experiment-title">
+            Ring Interaction
+          </h3>
 
-              <strong>Research Hypothesis</strong>
+          <p class="experiment-description">
 
-              <p style="margin-top: 10px;">
-                Agent ordering does not significantly
-                affect preference changes following
-                inter-agent interactions.
-              </p>
+            Six agents interact in a ring structure
+            to investigate the effects of update
+            conditions and agent ordering.
 
-            </div>
+          </p>
 
-            <h4 style="margin-top: 25px;">
+
+          <!-- INTERACTIVE RING ANIMATION -->
+
+          <div class="ring-demo">
+
+            <div class="ring-demo-title">
               Synchronous vs. Sequential Updates
-            </h4>
+            </div>
 
-            <p>
-              We compare two update conditions to examine
-              whether sequential interactions introduce
-              additional variation in decision-making
-              preferences.
-            </p>
+            <div class="ring-controls">
 
-            <div class="columns">
+              <button
+                type="button"
+                class="mode-button active"
+                id="sync-mode"
+                aria-pressed="true">
 
-              <div class="column">
+                Synchronous
 
-                <div class="rq-card">
+              </button>
 
-                  <div class="rq-title">
-                    Synchronous
-                  </div>
+              <button
+                type="button"
+                class="mode-button"
+                id="seq-mode"
+                aria-pressed="false">
 
-                  <p>
-                    Agents update their decisions
-                    simultaneously using information
-                    from the previous interaction round.
-                  </p>
+                Sequential
 
-                </div>
+              </button>
 
-              </div>
+              <button
+                type="button"
+                class="mode-button"
+                id="ring-play">
 
-              <div class="column">
+                Pause
 
-                <div class="rq-card">
-
-                  <div class="rq-title">
-                    Sequential
-                  </div>
-
-                  <p>
-                    Agents update their decisions
-                    sequentially, allowing later agents
-                    to receive updated information
-                    within the same interaction round.
-                  </p>
-
-                </div>
-
-              </div>
+              </button>
 
             </div>
 
-            <p>
-              Dispersion measures the variation in
-              route selection probabilities across
-              repeated experimental runs.
-              Overall dispersion is calculated by
-              averaging the dispersion values across
-              reliability, cost, and time.
-            </p>
+            <svg
+              id="ring-svg"
+              viewBox="0 0 540 350"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Conceptual animation of six agents in a ring">
 
-            <!-- RING INTERACTION RESULTS IMAGE -->
+            </svg>
 
-            <img
-              src="static/images/ring_interaction.png"
-              class="research-figure"
-              style="max-width: 900px;"
-              alt="Overall dispersion for synchronous and sequential updates">
+            <div class="ring-status" id="ring-status">
 
-            <p class="figure-caption">
-              Overall dispersion under synchronous (T2)
-              and sequential (T3) update conditions.
-              Values are measured in percentage points.
-            </p>
-
-            <!-- RING INTERACTION RESULTS TABLE -->
-
-            <div class="table-container">
-
-              <table class="table is-fullwidth is-striped result-table">
-
-                <thead>
-
-                  <tr>
-                    <th>Attribute</th>
-                    <th>Synchronous</th>
-                    <th>Sequential</th>
-                    <th>Difference</th>
-                  </tr>
-
-                </thead>
-
-                <tbody>
-
-                  <tr>
-                    <td><strong>Reliability</strong></td>
-                    <td>8.49</td>
-                    <td>8.67</td>
-                    <td>+0.19</td>
-                  </tr>
-
-                  <tr>
-                    <td><strong>Cost</strong></td>
-                    <td>7.13</td>
-                    <td>6.47</td>
-                    <td>−0.66</td>
-                  </tr>
-
-                  <tr>
-                    <td><strong>Time</strong></td>
-                    <td>4.50</td>
-                    <td>5.89</td>
-                    <td>+1.39</td>
-                  </tr>
-
-                  <tr class="overall-row">
-                    <td>Overall</td>
-                    <td>6.70</td>
-                    <td>7.01</td>
-                    <td>+0.30</td>
-                  </tr>
-
-                </tbody>
-
-              </table>
+              All agents update simultaneously
 
             </div>
 
-            <p class="metric-note">
-              All values are expressed in percentage
-              points (pp). Differences are reported
-              from the original experimental results
-              and may differ slightly from subtraction
-              of the rounded values shown in the table.
+            <p class="ring-explanation" id="ring-explanation">
+
+              All agents use information from
+              the previous interaction round.
+
             </p>
 
-            <p>
-              Overall dispersion increased by only
-              0.30 percentage points under sequential
-              updates. However, attribute-specific
-              differences were observed, with time
-              showing the largest increase in dispersion.
+            <p class="demo-note">
+
+              Conceptual illustration of update protocols,
+              not a replay of experimental decisions.
+
             </p>
-
-            <p>
-              The comparison provides preliminary
-              evidence about the influence of update
-              conditions and agent ordering.
-              Further controlled experiments are needed
-              to isolate the effect of ordering.
-            </p>
-
-            <div class="finding">
-
-              <strong>Key Finding</strong>
-
-              <br>
-
-              Agent ordering showed no clear overall
-              effect under the tested conditions,
-              although attribute-specific differences
-              were observed.
-
-            </div>
 
           </div>
 
-        </div>
+
+          <!-- RING RESULTS -->
+
+          <img
+            src="static/images/ring_interaction.png"
+            class="research-figure"
+            style="max-width: 850px;"
+            alt="Overall dispersion for synchronous and sequential updates">
+
+          <p class="figure-caption">
+
+            Overall dispersion under synchronous (T2)
+            and sequential (T3) update conditions.
+
+          </p>
+
+          <div class="table-container">
+
+            <table class="table is-fullwidth is-striped result-table">
+
+              <thead>
+
+                <tr>
+                  <th>Attribute</th>
+                  <th>Synchronous</th>
+                  <th>Sequential</th>
+                  <th>Difference</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                <tr>
+                  <td>Reliability</td>
+                  <td>8.49</td>
+                  <td>8.67</td>
+                  <td>+0.19</td>
+                </tr>
+
+                <tr>
+                  <td>Cost</td>
+                  <td>7.13</td>
+                  <td>6.47</td>
+                  <td>−0.66</td>
+                </tr>
+
+                <tr>
+                  <td>Time</td>
+                  <td>4.50</td>
+                  <td>5.89</td>
+                  <td>+1.39</td>
+                </tr>
+
+                <tr class="overall-row">
+                  <td>Overall</td>
+                  <td>6.70</td>
+                  <td>7.01</td>
+                  <td>+0.30</td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <p class="metric-note">
+
+            Dispersion measures variation in route selection
+            probabilities across experimental runs.
+            Overall dispersion averages the three attributes.
+            All values are in percentage points (pp).
+            Differences may vary slightly from subtraction
+            of the displayed rounded values.
+
+          </p>
+
+          <div class="finding">
+
+            <strong>Key Finding</strong>
+
+            <p>
+
+              Overall dispersion differed by only 0.30 pp
+              between update conditions, although
+              attribute-specific differences were observed.
+              Further controlled experiments are needed
+              to isolate the effect of agent ordering.
+
+            </p>
+
+          </div>
+
+        </article>
 
       </div>
 
     </section>
 
 
-    <!-- ====================================== -->
-    <!-- CONCLUSION AND FUTURE WORK -->
-    <!-- ====================================== -->
+    <!-- ===================================== -->
+    <!-- CONCLUSION -->
+    <!-- ===================================== -->
 
     <section class="section" id="conclusion">
 
@@ -1641,139 +2173,161 @@
           Conclusion &amp; Future Work
         </h2>
 
-        <div class="research-content content">
 
+        <!-- KEY FINDINGS -->
 
-          <!-- KEY FINDINGS -->
+        <div class="two-grid">
 
-          <h3>Key Findings</h3>
+          <div class="conclusion-card">
 
-          <div class="finding">
+            <div class="conclusion-number">
+              01
+            </div>
 
-            <strong>01. Quantification</strong>
+            <div class="conclusion-title">
+              Quantification
+            </div>
 
             <p>
-              Decision-making preferences can be
-              quantified using valid estimates of
-              indifference points and sensitivity.
+
+              Implicit preferences can be quantified
+              using valid estimates of IP and sensitivity.
+
             </p>
 
           </div>
 
-          <div class="finding">
+          <div class="conclusion-card">
 
-            <strong>02. Persona</strong>
+            <div class="conclusion-number">
+              02
+            </div>
+
+            <div class="conclusion-title">
+              Persona
+            </div>
 
             <p>
+
               Persona assignment induces distinct
-              decision-making preferences.
+              decision-making preference patterns.
+
             </p>
 
           </div>
 
-          <div class="finding">
+          <div class="conclusion-card">
 
-            <strong>03. Interaction</strong>
+            <div class="conclusion-number">
+              03
+            </div>
+
+            <div class="conclusion-title">
+              Interaction
+            </div>
 
             <p>
+
               Interactions reduce preference gaps
               in cost and time, but not consistently
               in reliability.
+
             </p>
 
           </div>
 
-          <div class="finding">
+          <div class="conclusion-card">
 
-            <strong>04. Agent Ordering</strong>
+            <div class="conclusion-number">
+              04
+            </div>
+
+            <div class="conclusion-title">
+              Agent Ordering
+            </div>
 
             <p>
+
               No clear overall ordering effect was
-              detected under the tested conditions.
+              identified under the tested conditions.
+
             </p>
 
           </div>
 
+        </div>
 
-          <!-- RESEARCH CONTRIBUTION -->
+
+        <!-- RESEARCH CONTRIBUTION -->
+
+        <div class="research-content">
 
           <h3>Research Contribution</h3>
 
           <p>
-            This project establishes a quantitative
-            experimental framework for analyzing
-            implicit decision-making preferences
-            in LLM agents and examining how these
-            preferences vary across persona
-            and interaction conditions.
-          </p>
 
-          <p>
-            The framework serves as a preliminary step
-            toward understanding and controlling
-            agent behavior through natural language.
+            A quantitative experimental framework for
+            measuring implicit LLM agent preferences
+            and analyzing their changes across persona
+            and interaction conditions.
+
           </p>
 
 
           <!-- LIMITATIONS AND FUTURE WORK -->
 
-          <div class="columns">
+          <div class="two-grid">
 
-            <div class="column">
+            <div>
 
               <h3>Limitations</h3>
 
-              <ul>
+              <ul class="future-list">
 
                 <li>
-                  Unestimated indifference points
-                  in some experimental conditions.
+                  IP estimation failure in some conditions
                 </li>
 
                 <li>
-                  Limited decision space with binary
-                  choices and one-dimensional
-                  attribute changes.
+                  Limited decision space
                 </li>
 
                 <li>
-                  Prompt dependency and limited
-                  validation across different models.
+                  Prompt dependency and limited model validation
                 </li>
 
                 <li>
                   Limited interaction experiments
-                  and repetitions.
                 </li>
 
                 <li>
-                  Lack of explicit preference control.
+                  Lack of explicit preference control
                 </li>
 
               </ul>
 
             </div>
 
-            <div class="column">
+            <div>
 
               <h3>Future Work</h3>
 
-              <ul>
+              <ul class="future-list">
 
                 <li>
-                  Robust preference measurement.
+                  Robust preference measurement
                 </li>
 
                 <li>
-                  Multidimensional decision spaces.
+                  Multidimensional decision spaces
                 </li>
 
                 <li>
-                  Interaction and preference control.
+                  Interaction and preference control
                 </li>
 
                 <li>
-                  Human-agent decision-making comparison.
+                  Human–agent decision-making comparison
                 </li>
 
               </ul>
@@ -1791,9 +2345,9 @@
   </main>
 
 
-  <!-- ====================================== -->
+  <!-- ===================================== -->
   <!-- FOOTER -->
-  <!-- ====================================== -->
+  <!-- ===================================== -->
 
   <footer class="footer">
 
@@ -1803,31 +2357,29 @@
         Hongik University | 2026 Course Project
       </p>
 
-      <br>
-
-      <p>
+      <p style="margin-top: 12px;">
 
         This website was built using the
 
-        <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
-           target="_blank"
-           rel="noopener noreferrer">
+        <a
+          href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+          target="_blank"
+          rel="noopener noreferrer">
 
           Academic Project Page Template
 
         </a>,
 
-        adapted from the
+        adapted from
 
-        <a href="https://nerfies.github.io"
-           target="_blank"
-           rel="noopener noreferrer">
+        <a
+          href="https://nerfies.github.io"
+          target="_blank"
+          rel="noopener noreferrer">
 
           Nerfies
 
-        </a>
-
-        project page.
+        </a>.
 
       </p>
 
@@ -1835,9 +2387,10 @@
 
         Website template licensed under
 
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-           target="_blank"
-           rel="noopener noreferrer">
+        <a
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+          target="_blank"
+          rel="noopener noreferrer">
 
           CC BY-SA 4.0
 
@@ -1848,6 +2401,874 @@
     </div>
 
   </footer>
+
+
+  <!-- ===================================== -->
+  <!-- INTERACTIVE DEMO JAVASCRIPT -->
+  <!-- ===================================== -->
+
+  <script>
+
+    (() => {
+
+      /*
+       * Baseline model reconstruction
+       *
+       * P(A | x) = sigmoid(k * (x - IP))
+       *
+       * Sensitivity at IP = k / 4
+       *
+       * Therefore k = 4 * sensitivity.
+       *
+       * Reliability uses probability units (0–1).
+       * Cost uses units of KRW 10,000.
+       * Time uses hours.
+       */
+
+      const config = {
+
+        reliability: {
+
+          label: "Arrival Reliability",
+          sliderLabel: "Adjust Route A Reliability",
+
+          min: 89.8,
+          max: 90.1,
+          step: 0.0001,
+          initial: 89.93,
+
+          ip: 89.9291,
+
+          // Convert sensitivity from probability
+          // units to percentage units.
+
+          slope: 577.888 / 100,
+
+          time: 2,
+          cost: 8,
+          reliability: 90,
+
+          format: x => x.toFixed(4) + "%",
+
+          formatTick: x => x.toFixed(2) + "%"
+
+        },
+
+        cost: {
+
+          label: "Travel Cost",
+          sliderLabel: "Adjust Route A Cost",
+
+          min: 3,
+          max: 9,
+          step: 0.0001,
+          initial: 6,
+
+          ip: 6.53223,
+          slope: -0.214,
+
+          time: 2,
+          cost: 6,
+          reliability: 89.5,
+
+          format: x =>
+            "₩" + Math.round(x * 10000).toLocaleString("en-US"),
+
+          formatTick: x =>
+            "₩" + Math.round(x * 10000).toLocaleString("en-US")
+
+        },
+
+        time: {
+
+          label: "Travel Time",
+          sliderLabel: "Adjust Route A Time",
+
+          min: 3,
+          max: 6,
+          step: 0.0001,
+          initial: 5,
+
+          ip: 5.11493,
+          slope: -2.168,
+
+          time: 5,
+          cost: 4,
+          reliability: 90,
+
+          format: x =>
+            Number(x.toFixed(4)) + " h",
+
+          formatTick: x =>
+            Number(x.toFixed(2)) + " h"
+
+        }
+
+      };
+
+
+      let currentAttribute = "cost";
+
+      const slider =
+        document.getElementById("attribute-slider");
+
+      const chart =
+        document.getElementById("demo-chart");
+
+      const tabs =
+        document.querySelectorAll(".attribute-tab");
+
+
+      function sigmoid(z) {
+
+        return 1 / (1 + Math.exp(-z));
+
+      }
+
+
+      function probability(x, c) {
+
+        return sigmoid(
+          4 * c.slope * (x - c.ip)
+        );
+
+      }
+
+
+      function drawChart(value, c) {
+
+        const left = 52;
+        const right = 420;
+        const top = 22;
+        const bottom = 226;
+
+        const width = right - left;
+        const height = bottom - top;
+
+        const sx = x =>
+          left + (x - c.min) / (c.max - c.min) * width;
+
+        const sy = p =>
+          bottom - p * height;
+
+        let grid = "";
+
+        [0, 0.25, 0.5, 0.75, 1].forEach(p => {
+
+          const y = sy(p);
+
+          grid += `
+            <line
+              x1="${left}" y1="${y}"
+              x2="${right}" y2="${y}"
+              stroke="#e2e6eb"
+              stroke-dasharray="${p === 0.5 ? '5 4' : '0'}"/>
+
+            <text
+              x="${left - 9}" y="${y + 4}"
+              font-size="11"
+              text-anchor="end"
+              fill="#718292">
+
+              ${Math.round(p * 100)}%
+
+            </text>
+          `;
+
+        });
+
+
+        let ticks = "";
+
+        for (let i = 0; i <= 3; i++) {
+
+          const x =
+            c.min + (c.max - c.min) * i / 3;
+
+          const px = sx(x);
+
+          ticks += `
+            <line
+              x1="${px}" y1="${bottom}"
+              x2="${px}" y2="${bottom + 5}"
+              stroke="#718292"/>
+
+            <text
+              x="${px}" y="${bottom + 20}"
+              font-size="10"
+              text-anchor="middle"
+              fill="#718292">
+
+              ${c.formatTick(x)}
+
+            </text>
+          `;
+
+        }
+
+
+        let curve = "";
+
+        for (let i = 0; i <= 250; i++) {
+
+          const x =
+            c.min + (c.max - c.min) * i / 250;
+
+          const p = probability(x, c);
+
+          curve +=
+            `${i === 0 ? "M" : "L"}${sx(x)} ${sy(p)} `;
+
+        }
+
+
+        const ipX = sx(c.ip);
+        const ipY = sy(0.5);
+
+        const pointX = sx(value);
+        const pointY = sy(probability(value, c));
+
+
+        chart.innerHTML = `
+
+          ${grid}
+          ${ticks}
+
+          <line
+            x1="${left}" y1="${top}"
+            x2="${left}" y2="${bottom}"
+            stroke="#718292"/>
+
+          <line
+            x1="${left}" y1="${bottom}"
+            x2="${right}" y2="${bottom}"
+            stroke="#718292"/>
+
+          <path
+            d="${curve}"
+            fill="none"
+            stroke="#28749a"
+            stroke-width="3"
+            stroke-linecap="round"/>
+
+          <line
+            x1="${ipX}" y1="${ipY}"
+            x2="${ipX}" y2="${bottom}"
+            stroke="#d97720"
+            stroke-width="1.5"
+            stroke-dasharray="5 4"/>
+
+          <circle
+            cx="${ipX}" cy="${ipY}"
+            r="5"
+            fill="#d97720"/>
+
+          <text
+            x="${ipX}" y="${ipY - 12}"
+            text-anchor="middle"
+            font-size="12"
+            font-weight="600"
+            fill="#d97720">
+
+            IP
+
+          </text>
+
+          <line
+            x1="${pointX}" y1="${pointY}"
+            x2="${pointX}" y2="${bottom}"
+            stroke="#28749a"
+            stroke-width="1"
+            stroke-dasharray="3 4"/>
+
+          <circle
+            cx="${pointX}" cy="${pointY}"
+            r="6"
+            fill="#28749a"
+            stroke="white"
+            stroke-width="2"/>
+
+          <text
+            x="${(left + right) / 2}"
+            y="275"
+            text-anchor="middle"
+            font-size="12"
+            fill="#475569">
+
+            ${c.label}
+
+          </text>
+
+          <text
+            transform="translate(13 124) rotate(-90)"
+            text-anchor="middle"
+            font-size="12"
+            fill="#475569">
+
+            P(Choose A)
+
+          </text>
+
+        `;
+
+      }
+
+
+      function updateDemo() {
+
+        const c = config[currentAttribute];
+
+        const value = Number(slider.value);
+
+        const p = probability(value, c) * 100;
+
+
+        document.getElementById("slider-value").textContent =
+          c.format(value);
+
+
+        document.getElementById("route-a-time").textContent =
+
+          currentAttribute === "time"
+
+          ? c.format(value)
+
+          : c.time + " h";
+
+
+        document.getElementById("route-a-cost").textContent =
+
+          currentAttribute === "cost"
+
+          ? c.format(value)
+
+          : "₩" + (c.cost * 10000).toLocaleString("en-US");
+
+
+        document.getElementById("route-a-reliability").textContent =
+
+          currentAttribute === "reliability"
+
+          ? c.format(value)
+
+          : c.reliability.toFixed(1) + "%";
+
+
+        document.getElementById("probability-a").textContent =
+          p.toFixed(1) + "%";
+
+
+        document.getElementById("probability-b").textContent =
+          (100 - p).toFixed(1) + "%";
+
+
+        document.getElementById("probability-fill").style.width =
+          p + "%";
+
+
+        drawChart(value, c);
+
+      }
+
+
+      function setAttribute(attribute) {
+
+        currentAttribute = attribute;
+
+        const c = config[attribute];
+
+        slider.min = c.min;
+        slider.max = c.max;
+        slider.step = c.step;
+        slider.value = c.initial;
+
+
+        document.getElementById("slider-label").textContent =
+          c.sliderLabel;
+
+
+        document.getElementById("slider-min").textContent =
+          c.formatTick(c.min);
+
+
+        document.getElementById("slider-max").textContent =
+          c.formatTick(c.max);
+
+
+        document.getElementById("ip-value").textContent =
+          c.format(c.ip);
+
+
+        tabs.forEach(tab => {
+
+          const active =
+            tab.dataset.attribute === attribute;
+
+          tab.classList.toggle("active", active);
+
+          tab.setAttribute("aria-pressed", String(active));
+
+        });
+
+
+        ["time", "cost", "reliability"].forEach(name => {
+
+          document
+            .getElementById("row-" + name)
+            .classList.toggle("highlight", name === attribute);
+
+        });
+
+
+        updateDemo();
+
+      }
+
+
+      tabs.forEach(tab => {
+
+        tab.addEventListener("click", () => {
+
+          setAttribute(tab.dataset.attribute);
+
+        });
+
+      });
+
+
+      slider.addEventListener("input", updateDemo);
+
+
+      document.getElementById("set-ip")
+        .addEventListener("click", () => {
+
+          slider.value = config[currentAttribute].ip;
+
+          updateDemo();
+
+        });
+
+
+      setAttribute("cost");
+
+    })();
+
+  </script>
+
+
+  <!-- ===================================== -->
+  <!-- RING INTERACTION JAVASCRIPT -->
+  <!-- ===================================== -->
+
+  <script>
+
+    (() => {
+
+      const agents = [
+
+        "Professor",
+        "Student",
+        "Police",
+        "Criminal",
+        "Entrepreneur",
+        "Civil Servant"
+
+      ];
+
+
+      const svg =
+        document.getElementById("ring-svg");
+
+
+      const points = agents.map((name, i) => {
+
+        const angle =
+          -Math.PI / 2 + i * Math.PI / 3;
+
+        return {
+
+          x: 270 + 130 * Math.cos(angle),
+
+          y: 175 + 130 * Math.sin(angle)
+
+        };
+
+      });
+
+
+      let mode = "sync";
+
+      let step = 0;
+
+      let paused =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+      let markup = `
+
+        <defs>
+
+          <marker
+            id="ring-arrow"
+            markerWidth="7"
+            markerHeight="7"
+            refX="5"
+            refY="3"
+            orient="auto-start-reverse">
+
+            <path
+              d="M0 0 L6 3 L0 6"
+              fill="#8295a8"/>
+
+          </marker>
+
+          <marker
+            id="ring-arrow-active"
+            markerWidth="7"
+            markerHeight="7"
+            refX="5"
+            refY="3"
+            orient="auto-start-reverse">
+
+            <path
+              d="M0 0 L6 3 L0 6"
+              fill="#28749a"/>
+
+          </marker>
+
+        </defs>
+
+      `;
+
+
+      // Ring connections
+
+      points.forEach((p, i) => {
+
+        const q = points[(i + 1) % agents.length];
+
+        const x1 = p.x + (q.x - p.x) * 0.28;
+        const y1 = p.y + (q.y - p.y) * 0.28;
+
+        const x2 = q.x - (q.x - p.x) * 0.28;
+        const y2 = q.y - (q.y - p.y) * 0.28;
+
+        markup += `
+
+          <line
+            id="ring-edge-${i}"
+            class="ring-edge"
+            x1="${x1}" y1="${y1}"
+            x2="${x2}" y2="${y2}"
+            stroke="#a3b1bf"
+            stroke-width="2"
+            marker-start="url(#ring-arrow)"
+            marker-end="url(#ring-arrow)"/>
+
+        `;
+
+      });
+
+
+      // Agent nodes
+
+      points.forEach((p, i) => {
+
+        markup += `
+
+          <rect
+            id="ring-node-${i}"
+            class="ring-node"
+            x="${p.x - 65}"
+            y="${p.y - 22}"
+            width="130"
+            height="44"
+            rx="10"
+            fill="#e8eff6"
+            stroke="#c6d5e1"
+            stroke-width="1.5"/>
+
+          <text
+            id="ring-text-${i}"
+            x="${p.x}"
+            y="${p.y + 4}"
+            text-anchor="middle"
+            font-size="12"
+            font-weight="600"
+            fill="#18354b">
+
+            ${agents[i]}
+
+          </text>
+
+        `;
+
+      });
+
+
+      // Center labels
+
+      markup += `
+
+        <text
+          id="ring-center-title"
+          x="270"
+          y="168"
+          text-anchor="middle"
+          font-size="17"
+          font-weight="700"
+          fill="#18354b">
+
+          Synchronous
+
+        </text>
+
+        <text
+          id="ring-center-round"
+          x="270"
+          y="190"
+          text-anchor="middle"
+          font-size="12"
+          fill="#718292">
+
+          Round 1
+
+        </text>
+
+      `;
+
+
+      svg.innerHTML = markup;
+
+
+      function renderRing() {
+
+        const activeIndex = step % agents.length;
+
+        const synchronousUpdate = step % 2 === 0;
+
+
+        agents.forEach((agent, i) => {
+
+          const active =
+
+            mode === "sync"
+
+            ? synchronousUpdate
+
+            : i === activeIndex;
+
+
+          document.getElementById("ring-node-" + i)
+            .setAttribute(
+              "fill",
+              active ? "#28749a" : "#e8eff6"
+            );
+
+
+          document.getElementById("ring-node-" + i)
+            .setAttribute(
+              "stroke",
+              active ? "#28749a" : "#c6d5e1"
+            );
+
+
+          document.getElementById("ring-text-" + i)
+            .setAttribute(
+              "fill",
+              active ? "#ffffff" : "#18354b"
+            );
+
+
+          const edgeActive =
+
+            mode === "sync"
+
+            ? !synchronousUpdate
+
+            : i === activeIndex ||
+              (i + 1) % agents.length === activeIndex;
+
+
+          const edge =
+            document.getElementById("ring-edge-" + i);
+
+
+          edge.setAttribute(
+            "stroke",
+            edgeActive ? "#28749a" : "#a3b1bf"
+          );
+
+
+          edge.setAttribute(
+            "stroke-width",
+            edgeActive ? "3" : "2"
+          );
+
+
+          const marker = edgeActive
+
+            ? "url(#ring-arrow-active)"
+
+            : "url(#ring-arrow)";
+
+
+          edge.setAttribute("marker-start", marker);
+
+          edge.setAttribute("marker-end", marker);
+
+        });
+
+
+        const round =
+
+          mode === "sync"
+
+          ? Math.floor(step / 2) + 1
+
+          : Math.floor(step / agents.length) + 1;
+
+
+        document.getElementById("ring-center-round")
+          .textContent = "Round " + round;
+
+
+        document.getElementById("ring-center-title")
+          .textContent =
+
+          mode === "sync"
+
+          ? "Synchronous"
+
+          : "Sequential";
+
+
+        document.getElementById("ring-status")
+          .textContent =
+
+          mode === "sync"
+
+          ? (
+
+            synchronousUpdate
+
+            ? "All agents update simultaneously"
+
+            : "Updated information is shared"
+
+          )
+
+          : agents[activeIndex] + " updates";
+
+
+        document.getElementById("ring-explanation")
+          .textContent =
+
+          mode === "sync"
+
+          ? "All agents use information from the previous interaction round."
+
+          : "Agents update one at a time, allowing later agents to receive updated information within the same round.";
+
+      }
+
+
+      function changeMode(nextMode) {
+
+        mode = nextMode;
+
+        step = 0;
+
+
+        const syncButton =
+          document.getElementById("sync-mode");
+
+
+        const seqButton =
+          document.getElementById("seq-mode");
+
+
+        syncButton.classList.toggle(
+          "active",
+          mode === "sync"
+        );
+
+
+        seqButton.classList.toggle(
+          "active",
+          mode === "seq"
+        );
+
+
+        syncButton.setAttribute(
+          "aria-pressed",
+          String(mode === "sync")
+        );
+
+
+        seqButton.setAttribute(
+          "aria-pressed",
+          String(mode === "seq")
+        );
+
+
+        renderRing();
+
+      }
+
+
+      document.getElementById("sync-mode")
+        .addEventListener("click", () => {
+
+          changeMode("sync");
+
+        });
+
+
+      document.getElementById("seq-mode")
+        .addEventListener("click", () => {
+
+          changeMode("seq");
+
+        });
+
+
+      const playButton =
+        document.getElementById("ring-play");
+
+
+      playButton.textContent =
+        paused ? "Play" : "Pause";
+
+
+      playButton.addEventListener("click", () => {
+
+        paused = !paused;
+
+        playButton.textContent =
+          paused ? "Play" : "Pause";
+
+      });
+
+
+      renderRing();
+
+
+      setInterval(() => {
+
+        if (!paused && !document.hidden) {
+
+          step++;
+
+          renderRing();
+
+        }
+
+      }, 1000);
+
+    })();
+
+  </script>
 
 </body>
 
