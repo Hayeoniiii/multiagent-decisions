@@ -170,6 +170,15 @@
       margin: 25px auto;
     }
 
+    .vector-figure {
+      display: block;
+      width: 100%;
+      max-width: 650px;
+      height: auto;
+      margin: 25px auto;
+      background-color: white;
+    }
+
     .figure-caption {
       font-size: 0.9rem;
       text-align: center;
@@ -217,6 +226,10 @@
       margin: 20px 0;
     }
 
+    .finding p:last-child {
+      margin-bottom: 0;
+    }
+
     .navigation {
       display: flex;
       justify-content: center;
@@ -259,11 +272,13 @@
 
     .table-container {
       overflow-x: auto;
+      margin: 20px 0;
     }
 
     .table {
       width: 100%;
       border-collapse: collapse;
+      background-color: white;
     }
 
     .table th,
@@ -271,10 +286,35 @@
       padding: 12px;
       border-bottom: 1px solid #dce4eb;
       text-align: left;
+      vertical-align: middle;
+    }
+
+    .table th {
+      color: #18354b;
+      font-weight: 600;
     }
 
     .table.is-striped tbody tr:nth-child(even) {
       background-color: #f5f7fa;
+    }
+
+    .result-table th:not(:first-child),
+    .result-table td:not(:first-child) {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .overall-row {
+      font-weight: 700;
+      background-color: #e8eff6 !important;
+    }
+
+    .metric-note {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #718292;
+      margin-top: 8px;
+      margin-bottom: 20px;
     }
 
     .footer {
@@ -311,6 +351,16 @@
 
       .section-heading {
         font-size: 1.6rem;
+      }
+
+      .author-name {
+        font-size: 1rem;
+      }
+
+      .table th,
+      .table td {
+        padding: 10px;
+        font-size: 0.9rem;
       }
 
     }
@@ -355,7 +405,9 @@
         </p>
 
         <div class="author-name">
-          김하연 &nbsp;&middot;&nbsp; 김형규
+          C6110701 김하연
+          &nbsp;&middot;&nbsp;
+          C6211302 김형규
         </div>
 
         <p class="affiliation">
@@ -662,7 +714,8 @@
 
           <p>
             The same binary route-selection task is
-            repeatedly presented to the LLM agent.
+            repeatedly presented to the LLM agent at
+            each measurement point.
             The proportion of trials in which the
             experimental route is selected is used
             as the observed choice probability.
@@ -670,23 +723,188 @@
 
           <p>
             Logistic regression is applied to the
-            observed choice probabilities to estimate
+            observed choice data to estimate
             two quantitative measures of
             decision-making preferences.
           </p>
 
-          <!-- IP AND SENSITIVITY IMAGE -->
 
-          <img
-            src="static/images/ip_sensitivity.png"
-            class="research-figure"
-            style="max-width: 600px;"
-            alt="Indifference Point and Sensitivity">
+          <!-- HIGH-RESOLUTION VECTOR FIGURE -->
+
+          <svg
+            class="vector-figure"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 680 410"
+            role="img"
+            aria-labelledby="ip-title ip-description">
+
+            <title id="ip-title">
+              Indifference Point and Sensitivity
+            </title>
+
+            <desc id="ip-description">
+              Illustrative decreasing logistic curve.
+              The indifference point is where the selection
+              probability equals 0.5, and sensitivity is
+              the slope at that point.
+            </desc>
+
+            <rect
+              x="0" y="0"
+              width="680" height="410"
+              fill="#ffffff"/>
+
+            <!-- Horizontal grid lines -->
+
+            <g stroke="#e2e6eb" stroke-width="1">
+
+              <line x1="85" y1="45" x2="630" y2="45"/>
+              <line x1="85" y1="115" x2="630" y2="115"/>
+              <line x1="85" y1="185" x2="630" y2="185"/>
+              <line x1="85" y1="255" x2="630" y2="255"/>
+              <line x1="85" y1="325" x2="630" y2="325"/>
+
+            </g>
+
+            <!-- Axes -->
+
+            <g stroke="#334155" stroke-width="1.5">
+
+              <line x1="85" y1="45" x2="85" y2="325"/>
+              <line x1="85" y1="325" x2="630" y2="325"/>
+
+            </g>
+
+            <!-- Axis labels -->
+
+            <g
+              fill="#475569"
+              font-family="Inter, Arial, sans-serif"
+              font-size="14"
+              text-anchor="end">
+
+              <text x="72" y="50">1.00</text>
+              <text x="72" y="120">0.75</text>
+              <text x="72" y="190">0.50</text>
+              <text x="72" y="260">0.25</text>
+              <text x="72" y="330">0.00</text>
+
+            </g>
+
+            <!-- Illustrative fitted curve -->
+
+            <path
+              d="M 85 46
+                 C 155 46, 200 47, 240 61
+                 C 286 78, 318 125, 357.5 185
+                 C 397 245, 429 292, 475 309
+                 C 515 323, 560 324, 630 324"
+              fill="none"
+              stroke="#397db5"
+              stroke-width="4"
+              stroke-linecap="round"/>
+
+            <!-- Illustrative observations -->
+
+            <g
+              fill="#397db5"
+              stroke="#ffffff"
+              stroke-width="1.8">
+
+              <circle cx="110" cy="55" r="6"/>
+              <circle cx="190" cy="58" r="6"/>
+              <circle cx="270" cy="75" r="6"/>
+              <circle cx="347" cy="172" r="6"/>
+              <circle cx="430" cy="282" r="6"/>
+              <circle cx="510" cy="297" r="6"/>
+              <circle cx="590" cy="310" r="6"/>
+
+            </g>
+
+            <!-- Indifference point guide -->
+
+            <g
+              stroke="#d97720"
+              stroke-width="1.6"
+              stroke-dasharray="6 5">
+
+              <line
+                x1="85" y1="185"
+                x2="357.5" y2="185"/>
+
+              <line
+                x1="357.5" y1="185"
+                x2="357.5" y2="325"/>
+
+            </g>
+
+            <!-- Tangent at the indifference point -->
+
+            <line
+              x1="285" y1="74.9"
+              x2="430" y2="295.1"
+              stroke="#d97720"
+              stroke-width="2.8"
+              stroke-linecap="round"/>
+
+            <!-- Indifference point marker -->
+
+            <circle
+              cx="357.5" cy="185" r="7"
+              fill="#d97720"
+              stroke="#ffffff"
+              stroke-width="1.5"/>
+
+            <!-- Annotations -->
+
+            <g
+              font-family="Inter, Arial, sans-serif"
+              font-size="17"
+              font-weight="600"
+              fill="#c66b17">
+
+              <text x="190" y="40">
+                Sensitivity
+              </text>
+
+              <text x="385" y="165">
+                Indifference Point
+              </text>
+
+              <text
+                x="357.5" y="350"
+                text-anchor="middle">
+                x*
+              </text>
+
+            </g>
+
+            <!-- Axis titles -->
+
+            <g
+              fill="#334155"
+              font-family="Inter, Arial, sans-serif"
+              font-size="16">
+
+              <text
+                x="357.5" y="388"
+                text-anchor="middle">
+                Decision variable (e.g., cost)
+              </text>
+
+              <text
+                transform="translate(22 185) rotate(-90)"
+                text-anchor="middle">
+                P(Choose X)
+              </text>
+
+            </g>
+
+          </svg>
 
           <p class="figure-caption">
-            Illustration of the indifference point
-            and sensitivity on a fitted choice
-            probability curve.
+            Illustrative choice probability curve showing
+            the indifference point and sensitivity.
           </p>
 
           <ul>
@@ -724,8 +942,6 @@
             quantitative preference measurement,
             persona effects, and inter-agent interactions.
           </p>
-
-          <!-- EXPERIMENTAL DESIGN IMAGE -->
 
           <img
             src="static/images/experimental_desing.png"
@@ -914,7 +1130,9 @@
         <div class="research-content">
 
 
+          <!-- ====================================== -->
           <!-- BASELINE -->
+          <!-- ====================================== -->
 
           <div class="experiment">
 
@@ -925,15 +1143,88 @@
             <p>
               We first investigate whether the implicit
               decision-making preferences of an LLM agent
-              can be quantified through repeated binary
-              choice experiments.
+              without an assigned persona can be quantified.
             </p>
 
-            <!-- TODO: Insert baseline results -->
+            <p>
+              Reliability, cost, and time are varied
+              individually while the other attributes
+              remain fixed. Logistic regression is applied
+              to estimate the indifference point and
+              sensitivity for each attribute.
+            </p>
 
-            <div class="figure-placeholder">
-              Baseline Preference Curves
+            <!-- BASELINE RESULTS IMAGE -->
+
+            <img
+              src="static/images/baseline.png"
+              class="research-figure"
+              style="max-width: 950px;"
+              alt="Baseline preference curves for reliability, cost, and time">
+
+            <p class="figure-caption">
+              Observed route selection probabilities,
+              fitted logistic curves, and estimated
+              indifference points for the three attributes.
+              Error bars represent Wilson 95% confidence intervals.
+            </p>
+
+            <!-- BASELINE RESULTS TABLE -->
+
+            <div class="table-container">
+
+              <table class="table is-fullwidth is-striped result-table">
+
+                <thead>
+
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Indifference Point</th>
+                    <th>Sensitivity</th>
+                  </tr>
+
+                </thead>
+
+                <tbody>
+
+                  <tr>
+                    <td>Reliability</td>
+                    <td>89.9291%</td>
+                    <td>+577.888</td>
+                  </tr>
+
+                  <tr>
+                    <td>Cost</td>
+                    <td>₩65,322</td>
+                    <td>−0.214</td>
+                  </tr>
+
+                  <tr>
+                    <td>Time</td>
+                    <td>5.1149 h</td>
+                    <td>−2.168</td>
+                  </tr>
+
+                </tbody>
+
+              </table>
+
             </div>
+
+            <p class="metric-note">
+              Sensitivity is reported in the original
+              measurement units: probability (0–1)
+              for reliability, KRW 10,000 for cost,
+              and hours for time.
+              Sensitivity magnitudes are therefore not
+              directly comparable across attributes.
+            </p>
+
+            <p>
+              Indifference points and sensitivity were
+              successfully estimated for all three
+              attributes in the reported baseline experiment.
+            </p>
 
             <div class="finding">
 
@@ -941,17 +1232,18 @@
 
               <br>
 
-              Indifference points and sensitivity provide
-              quantitative measures of decision-making
-              preferences when valid estimates
-              can be obtained.
+              Successful quantification of implicit
+              preferences across all three attributes
+              using IP and sensitivity.
 
             </div>
 
           </div>
 
 
+          <!-- ====================================== -->
           <!-- TEST 0 -->
+          <!-- ====================================== -->
 
           <div class="experiment">
 
@@ -967,29 +1259,36 @@
               with a control agent without a persona.
             </p>
 
+            <p>
+              Only role descriptions are provided,
+              without explicitly specifying
+              decision-making criteria.
+            </p>
+
             <!-- PERSONA HEATMAP IMAGE -->
 
             <img
               src="static/images/persona_heatmap.png"
               class="research-figure"
               style="max-width: 800px;"
-              alt="Persona Response Profile">
+              alt="Persona response profiles relative to the control agent">
 
             <p class="figure-caption">
 
-              Mean changes in route selection probability
-              relative to the control agent,
+              Mean differences in route selection
+              probability relative to the control agent,
               measured in percentage points.
 
             </p>
 
             <p>
-              Different personas exhibit distinct
-              preference patterns. For example,
-              the entrepreneur tends to accept higher
-              travel costs, whereas the civil servant
-              tends to favor lower costs and tolerate
-              longer travel times.
+              The results reveal distinct preference
+              patterns across personas.
+              For example, the entrepreneur tends to
+              accept higher travel costs, whereas
+              the civil servant tends to favor lower
+              costs and tolerate longer travel times
+              under the tested route conditions.
             </p>
 
             <div class="finding">
@@ -1008,7 +1307,9 @@
           </div>
 
 
+          <!-- ====================================== -->
           <!-- TEST 1 -->
+          <!-- ====================================== -->
 
           <div class="experiment">
 
@@ -1075,29 +1376,38 @@
               the accumulated discussion history.
             </p>
 
+            <p>
+              To quantify preference differences,
+              we define the preference gap as the
+              absolute difference between the two
+              agents' mean route selection probabilities.
+            </p>
+
             <!-- PAIRWISE RESULTS IMAGE -->
 
             <img
               src="static/images/pairwise_results.png"
               class="research-figure"
               style="max-width: 900px;"
-              alt="Preference Gaps Before and With Interaction">
+              alt="Preference gaps before and with pairwise interaction">
 
             <p class="figure-caption">
 
-              Absolute differences in mean route selection
-              rates between paired agents, measured
-              in percentage points.
+              Preference gaps before and with
+              interaction across three persona pairs,
+              measured in percentage points.
 
             </p>
 
             <p>
               The overall preference gap, averaged across
               the three attributes, decreased in all
-              three persona pairs. Cost and time preference
-              gaps decreased consistently, whereas
-              reliability preference gaps were largely
-              maintained or increased.
+              three persona pairs.
+              Cost and time preference gaps decreased
+              consistently across all pairs.
+              In contrast, reliability preference gaps
+              increased in two pairs and decreased
+              slightly in the remaining pair.
             </p>
 
             <div class="finding">
@@ -1115,7 +1425,9 @@
           </div>
 
 
+          <!-- ====================================== -->
           <!-- TEST 2 -->
+          <!-- ====================================== -->
 
           <div class="experiment">
 
@@ -1143,21 +1455,161 @@
 
             </div>
 
-            <!-- TODO: Insert ring interaction figure -->
+            <h4 style="margin-top: 25px;">
+              Synchronous vs. Sequential Updates
+            </h4>
 
-            <div class="figure-placeholder">
-              Ring Interaction Structure
+            <p>
+              We compare two update conditions to examine
+              whether sequential interactions introduce
+              additional variation in decision-making
+              preferences.
+            </p>
+
+            <div class="columns">
+
+              <div class="column">
+
+                <div class="rq-card">
+
+                  <div class="rq-title">
+                    Synchronous
+                  </div>
+
+                  <p>
+                    Agents update their decisions
+                    simultaneously using information
+                    from the previous interaction round.
+                  </p>
+
+                </div>
+
+              </div>
+
+              <div class="column">
+
+                <div class="rq-card">
+
+                  <div class="rq-title">
+                    Sequential
+                  </div>
+
+                  <p>
+                    Agents update their decisions
+                    sequentially, allowing later agents
+                    to receive updated information
+                    within the same interaction round.
+                  </p>
+
+                </div>
+
+              </div>
+
             </div>
 
-            <!-- TODO: Insert ordering results -->
+            <p>
+              Dispersion measures the variation in
+              route selection probabilities across
+              repeated experimental runs.
+              Overall dispersion is calculated by
+              averaging the dispersion values across
+              reliability, cost, and time.
+            </p>
 
-            <div class="figure-placeholder">
-              Effects of Agent Ordering
+            <!-- RING INTERACTION RESULTS IMAGE -->
+
+            <img
+              src="static/images/ring_interaction.png"
+              class="research-figure"
+              style="max-width: 900px;"
+              alt="Overall dispersion for synchronous and sequential updates">
+
+            <p class="figure-caption">
+              Overall dispersion under synchronous (T2)
+              and sequential (T3) update conditions.
+              Values are measured in percentage points.
+            </p>
+
+            <!-- RING INTERACTION RESULTS TABLE -->
+
+            <div class="table-container">
+
+              <table class="table is-fullwidth is-striped result-table">
+
+                <thead>
+
+                  <tr>
+                    <th>Attribute</th>
+                    <th>Synchronous</th>
+                    <th>Sequential</th>
+                    <th>Difference</th>
+                  </tr>
+
+                </thead>
+
+                <tbody>
+
+                  <tr>
+                    <td><strong>Reliability</strong></td>
+                    <td>8.49</td>
+                    <td>8.67</td>
+                    <td>+0.19</td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>Cost</strong></td>
+                    <td>7.13</td>
+                    <td>6.47</td>
+                    <td>−0.66</td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>Time</strong></td>
+                    <td>4.50</td>
+                    <td>5.89</td>
+                    <td>+1.39</td>
+                  </tr>
+
+                  <tr class="overall-row">
+                    <td>Overall</td>
+                    <td>6.70</td>
+                    <td>7.01</td>
+                    <td>+0.30</td>
+                  </tr>
+
+                </tbody>
+
+              </table>
+
             </div>
+
+            <p class="metric-note">
+              All values are expressed in percentage
+              points (pp). Differences are reported
+              from the original experimental results
+              and may differ slightly from subtraction
+              of the rounded values shown in the table.
+            </p>
+
+            <p>
+              Overall dispersion increased by only
+              0.30 percentage points under sequential
+              updates. However, attribute-specific
+              differences were observed, with time
+              showing the largest increase in dispersion.
+            </p>
+
+            <p>
+              The comparison provides preliminary
+              evidence about the influence of update
+              conditions and agent ordering.
+              Further controlled experiments are needed
+              to isolate the effect of ordering.
+            </p>
 
             <div class="finding">
 
-              <strong>Preliminary Finding</strong>
+              <strong>Key Finding</strong>
 
               <br>
 
@@ -1214,7 +1666,7 @@
 
             <p>
               Persona assignment induces distinct
-              decision-making preference patterns.
+              decision-making preferences.
             </p>
 
           </div>
@@ -1274,8 +1726,8 @@
               <ul>
 
                 <li>
-                  Failure to estimate valid indifference
-                  points in some experimental conditions.
+                  Unestimated indifference points
+                  in some experimental conditions.
                 </li>
 
                 <li>
@@ -1285,7 +1737,8 @@
                 </li>
 
                 <li>
-                  Model and prompt dependency.
+                  Prompt dependency and limited
+                  validation across different models.
                 </li>
 
                 <li>
